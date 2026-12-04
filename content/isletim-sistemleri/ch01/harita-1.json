@@ -1,0 +1,1534 @@
+{
+  "course": "isletim-sistemleri",
+  "chapter": 1,
+  "map": 1,
+  "title": "İşletim sistemi ve donanımla konuşması",
+  "source": "ch01_TR.pdf",
+  "slides": "1.13 – 1.37",
+  "nodes": [
+    {
+      "id": "isletim-sistemi",
+      "title": "İşletim sistemi ve amaçları",
+      "short": "İS nedir",
+      "en": "What is an operating system",
+      "slides": "1.13, 1.17",
+      "curiosity": "İşletim sistemi olmasaydı ne kaybederdik?",
+      "prereq": [],
+      "unlock": 1,
+      "analogy": null,
+      "visual": null,
+      "teach": "İşletim sistemi, bilgisayar donanımı ile kullanıcı arasında <b>aracı</b> olarak çalışan programdır. Üç amacı vardır: <b>kullanıcı programlarını çalıştırıp</b> problemlerin daha kolay çözülmesini sağlamak, bilgisayarın <b>kullanımını kolaylaştırmak</b> ve donanımı <b>verimli</b> kullanmak. Hangi amacın öne çıktığı cihaza göre değişir: kişisel bilgisayarda kullanım kolaylığı, paylaşılan sunucuda kaynakların verimli kullanımı, kaynakları kısıtlı el bilgisayarlarında kullanılabilirlik ve pil ömrü.",
+      "items": [
+        {
+          "id": "is-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "İşletim sisteminin bilgisayardaki yeri en iyi hangisiyle anlatılır?",
+          "opts": [
+            "Donanımın içine gömülü bir devre",
+            "Kullanıcı ile donanım arasında aracı bir program",
+            "Yalnızca dosyaları yöneten bir uygulama",
+            "İnternete bağlanmayı sağlayan yazılım"
+          ],
+          "ans": 1,
+          "why": "İşletim sistemi bir programdır ve kullanıcı ile donanım arasında aracılık eder."
+        },
+        {
+          "id": "is-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "İşletim sisteminin amaçlarından biri bilgisayar donanımını verimli kullanmaktır.",
+          "ans": true,
+          "why": "Üç amaçtan biri budur. Diğerleri programları çalıştırmak ve kullanımı kolaylaştırmaktır."
+        },
+        {
+          "id": "is-r2",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Aşağıdakilerden hangisi işletim sisteminin amaçlarından biri <b>değildir</b>?",
+          "opts": [
+            "Kullanıcı programlarını çalıştırıp problemlerin çözümünü kolaylaştırmak",
+            "Bilgisayarın kullanımını kolaylaştırmak",
+            "Donanımı verimli kullanmak",
+            "Programların kaynak kodunu derlemek"
+          ],
+          "ans": 3,
+          "why": "Derleme, bir uygulama programının (derleyicinin) işidir."
+        },
+        {
+          "id": "is-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "İşletim sistemi, bilgisayar donanımı ile kullanıcı arasında bir ___ olarak görev yapan programdır.",
+          "ans": [
+            "aracı",
+            "aracı program",
+            "arabulucu",
+            "intermediary"
+          ],
+          "why": "Slayt 1.13'teki tanım."
+        },
+        {
+          "id": "is-rc",
+          "level": "recall",
+          "type": "open",
+          "q": "İşletim sisteminin üç amacını yaz.",
+          "keypoints": [
+            "Kullanıcı programlarını çalıştırmak, problemlerin çözümünü kolaylaştırmak",
+            "Bilgisayarın kullanımını kolaylaştırmak",
+            "Donanımı verimli kullanmak"
+          ],
+          "why": "Slayt 1.13."
+        },
+        {
+          "id": "is-a1",
+          "level": "apply",
+          "type": "mc",
+          "q": "Kaynakları kısıtlı bir el bilgisayarında (ör. akıllı saat) işletim sisteminin en çok neyi gözetmesi beklenir?",
+          "opts": [
+            "Kullanılabilirlik ve pil ömrü",
+            "Çok sayıda kullanıcı arasında adil paylaşım",
+            "Sunucu iş hacmi",
+            "Ekran kartı performansı"
+          ],
+          "ans": 0,
+          "why": "Slayt 1.17: kaynakları kısıtlı el bilgisayarlarında kullanılabilirlik ve pil ömrü optimize edilir."
+        },
+        {
+          "id": "is-e",
+          "level": "explain",
+          "type": "open",
+          "q": "Bir arkadaşına işletim sisteminin ne olduğunu ve neden gerekli olduğunu 30 saniyede anlat.",
+          "keypoints": [
+            "Kullanıcı ile donanım arasında aracı bir programdır",
+            "Programları çalıştırır",
+            "Kullanımı kolaylaştırır",
+            "Donanımı verimli kullanır",
+            "Olmasaydı her program donanımı kendisi yönetmek zorunda kalırdı"
+          ],
+          "why": "Son madde kitaptan bir çıkarımdır."
+        }
+      ]
+    },
+    {
+      "id": "dort-bilesen",
+      "title": "Bilgisayar sisteminin dört bileşeni",
+      "short": "4 bileşen",
+      "en": "Computer system structure",
+      "slides": "1.14 – 1.16",
+      "curiosity": "Bir bilgisayar sistemi hangi dört katmandan oluşur?",
+      "prereq": [
+        "isletim-sistemi"
+      ],
+      "unlock": 1,
+      "analogy": null,
+      "visual": {
+        "id": "layers",
+        "note": "Kitaptaki dört katman şekli (slayt 1.15). Sıralama sorusunda boş katmanlar olarak kullanılır."
+      },
+      "teach": "Bir bilgisayar sistemi dört bileşene ayrılır:<br><b>Donanım:</b> temel hesaplama kaynaklarını sağlar (CPU, bellek, G/Ç cihazları).<br><b>İşletim sistemi:</b> donanımın uygulamalar ve kullanıcılar arasında kullanımını kontrol ve koordine eder.<br><b>Uygulama programları:</b> sistem kaynaklarını kullanıcıların problemlerini çözmek için kullanır (kelime işlemci, derleyici, web tarayıcı, veritabanı, oyun).<br><b>Kullanıcılar:</b> yalnızca insanlar değil; makineler ve diğer bilgisayarlar da kullanıcıdır.",
+      "items": [
+        {
+          "id": "db-p",
+          "level": "pretest",
+          "type": "order",
+          "q": "Bilgisayar sisteminin katmanlarını kullanıcıdan donanıma doğru sırala.",
+          "ans": [
+            "Kullanıcılar",
+            "Uygulama programları",
+            "İşletim sistemi",
+            "Donanım"
+          ],
+          "why": "İşletim sistemi uygulamalar ile donanım arasında durur."
+        },
+        {
+          "id": "db-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Aşağıdakilerden hangisi bilgisayar sisteminin dört bileşeninden biri <b>değildir</b>?",
+          "opts": [
+            "Donanım",
+            "İşletim sistemi",
+            "Derleyici",
+            "Kullanıcılar"
+          ],
+          "ans": 2,
+          "why": "Derleyici bir uygulama programıdır, ayrı bir bileşen değildir."
+        },
+        {
+          "id": "db-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Slayta göre \"kullanıcı\" yalnızca bilgisayarı kullanan insanlardır.",
+          "ans": false,
+          "why": "Kullanıcılar insan, makine ve diğer bilgisayarlar olabilir (slayt 1.14)."
+        },
+        {
+          "id": "db-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "CPU, bellek ve G/Ç cihazları, temel hesaplama kaynaklarını sağlayan ___ bileşenine aittir.",
+          "ans": [
+            "donanım",
+            "donanim",
+            "hardware"
+          ],
+          "why": "Slayt 1.14."
+        },
+        {
+          "id": "db-a1",
+          "level": "apply",
+          "type": "classify",
+          "q": "Her öğeyi ait olduğu bileşene yerleştir.",
+          "classes": [
+            "Donanım",
+            "Uygulama programı",
+            "Kullanıcı"
+          ],
+          "ans": {
+            "Bellek": "Donanım",
+            "G/Ç cihazı": "Donanım",
+            "Web tarayıcı": "Uygulama programı",
+            "Veritabanı sistemi": "Uygulama programı",
+            "Video oyunu": "Uygulama programı",
+            "İnsan": "Kullanıcı",
+            "Ağdaki başka bir bilgisayar": "Kullanıcı"
+          },
+          "why": "Kullanıcı bileşenine başka bilgisayarların da girdiğine dikkat et."
+        },
+        {
+          "id": "db-w",
+          "level": "why",
+          "type": "open",
+          "src": "book",
+          "q": "İşletim sistemi neden uygulamalar ile donanım arasında duruyor? Uygulamalar donanımı doğrudan kullansaydı ne sorun çıkardı?",
+          "keypoints": [
+            "Birden çok uygulama ve kullanıcı aynı donanımı paylaşır",
+            "Biri kullanımı koordine etmezse çakışmalar olur",
+            "Her uygulama donanımın ayrıntılarını bilmek zorunda kalırdı"
+          ],
+          "why": "İşletim sistemi donanım kullanımını kontrol ve koordine eder (slayt 1.14). Diğer maddeler kitaptan."
+        },
+        {
+          "id": "db-e",
+          "level": "explain",
+          "type": "open",
+          "q": "Dört bileşeni ve aralarındaki ilişkiyi bir örnekle anlat (ör. bir web tarayıcısının internetten sayfa açması).",
+          "keypoints": [
+            "Kullanıcı tarayıcıyı kullanır",
+            "Tarayıcı bir uygulama programıdır",
+            "Tarayıcı ağ kartına ve belleğe işletim sistemi üzerinden erişir",
+            "Donanım (CPU, bellek, ağ kartı) işi yapar"
+          ],
+          "why": "Katmanlar arasında her istek işletim sisteminden geçer."
+        }
+      ]
+    },
+    {
+      "id": "iki-bakis",
+      "title": "Kaynak ayırıcı ve kontrol programı",
+      "short": "İki bakış",
+      "en": "Resource allocator and control program",
+      "slides": "1.18 – 1.20",
+      "curiosity": "İşletim sistemine hangi iki farklı gözle bakılabilir?",
+      "prereq": [
+        "isletim-sistemi"
+      ],
+      "unlock": 1,
+      "analogy": null,
+      "visual": null,
+      "teach": "Aynı işletim sistemine iki farklı açıdan bakılabilir.<br><b>Kaynak ayırıcı (resource allocator):</b> CPU zamanı, bellek ve G/Ç aygıtları gibi kaynakların yöneticisidir. Çakışan istekler arasında, programların ve kullanıcıların ihtiyacına göre kaynakları dağıtır.<br><b>Kontrol programı (control program):</b> G/Ç aygıtlarının ve kullanıcı programlarının yürütülmesini denetleyerek hataları ve uygunsuz kullanımı önler.",
+      "items": [
+        {
+          "id": "ib-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "İki program aynı anda yazıcıyı kullanmak istiyor. Hangisinin önce kullanacağına karar veren işletim sistemi hangi roldedir?",
+          "opts": [
+            "Kaynak ayırıcı",
+            "Kontrol programı",
+            "Derleyici",
+            "Bootstrap programı"
+          ],
+          "ans": 0,
+          "why": "Çakışan istekler arasında kaynak dağıtmak, kaynak ayırıcının işidir."
+        },
+        {
+          "id": "ib-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Kontrol programı açısından işletim sistemi, G/Ç aygıtlarını ve kullanıcı programlarını denetleyerek hatalı ve uygunsuz kullanımı önler.",
+          "ans": true,
+          "why": "Slayt 1.19."
+        },
+        {
+          "id": "ib-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "İşletim sistemi CPU zamanını, belleği ve G/Ç aygıtlarını ihtiyaca göre dağıttığı için bir kaynak ___ olarak düşünülebilir.",
+          "ans": [
+            "ayırıcı",
+            "ayirici",
+            "ayırıcısı",
+            "allocator"
+          ],
+          "why": "Resource allocator: kaynak ayırıcı."
+        },
+        {
+          "id": "ib-rc",
+          "level": "recall",
+          "type": "open",
+          "q": "İşletim sistemine bakılabilen iki açıyı adlarıyla yaz ve her birini bir cümleyle açıkla.",
+          "keypoints": [
+            "Kaynak ayırıcı: CPU zamanı, bellek ve G/Ç gibi kaynakları ihtiyaca göre dağıtır",
+            "Kontrol programı: programları ve G/Ç aygıtlarını denetleyip hatalı ve uygunsuz kullanımı önler"
+          ],
+          "why": "Slayt 1.19."
+        },
+        {
+          "id": "ib-a1",
+          "level": "apply",
+          "type": "classify",
+          "q": "Her işi, işletim sisteminin hangi rolüne uyduğuna göre sınıflandır.",
+          "classes": [
+            "Kaynak ayırıcı",
+            "Kontrol programı"
+          ],
+          "ans": {
+            "İki işleme belleği bölüştürmek": "Kaynak ayırıcı",
+            "CPU'yu işlemler arasında paylaştırmak": "Kaynak ayırıcı",
+            "Bekleyen yazdırma işlerini sıraya koymak": "Kaynak ayırıcı",
+            "Bir programın başka bir programın belleğine yazmasını engellemek": "Kontrol programı",
+            "Hatalı bir programın G/Ç aygıtını yanlış kullanmasını önlemek": "Kontrol programı"
+          },
+          "why": "Dağıtmak kaynak ayırıcının, engellemek ve denetlemek kontrol programının işidir."
+        },
+        {
+          "id": "ib-h",
+          "level": "errorhunt",
+          "type": "mc",
+          "q": "Hangi ifade <b>hatalıdır</b>?",
+          "opts": [
+            "Kaynak ayırıcı, çakışan istekler arasında karar verir",
+            "Kontrol programı, programların hatalı kullanımını önler",
+            "Kaynak ayırıcı ve kontrol programı aynı bilgisayarda çalışan iki ayrı yazılımdır",
+            "İki bakış açısı da aynı işletim sistemini anlatır"
+          ],
+          "ans": 2,
+          "why": "Bunlar iki ayrı yazılım değil, aynı işletim sistemine iki farklı bakıştır."
+        }
+      ]
+    },
+    {
+      "id": "kernel",
+      "title": "Çekirdek (kernel)",
+      "short": "Kernel",
+      "en": "Kernel",
+      "slides": "1.18, 1.20",
+      "curiosity": "Bilgisayarda \"her an çalışan tek program\" hangisi?",
+      "prereq": [
+        "isletim-sistemi"
+      ],
+      "unlock": 1,
+      "analogy": null,
+      "visual": null,
+      "teach": "İşletim sisteminin tek, evrensel bir tanımı yoktur, çünkü ekmek kızartma makinesinden uzay aracına kadar çok farklı cihazda bulunur. En yaygın tanım şudur: işletim sistemi, bilgisayarda <b>her an çalışan tek programdır</b> ve buna <b>çekirdek (kernel)</b> denir (\"the one program running at all times on the computer\").<br>Kitaba göre geri kalan programlar iki gruptadır: işletim sistemiyle birlikte gelen ama çekirdeğin parçası olmayan <b>sistem programları</b> ve <b>uygulama programları</b>.",
+      "items": [
+        {
+          "id": "kr-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Bilgisayar açık olduğu sürece hiç kapanmadan çalışan program hangisidir?",
+          "opts": [
+            "Web tarayıcı",
+            "Çekirdek (kernel)",
+            "Bootstrap programı",
+            "Görev yöneticisi"
+          ],
+          "ans": 1,
+          "miss": {
+            "2": "Bootstrap yalnızca açılışta çalışır. Çekirdeği yükledikten sonra işi biter."
+          },
+          "why": "Çekirdek, sistem açık olduğu sürece çalışan tek programdır."
+        },
+        {
+          "id": "kr-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Çekirdek (kernel), bilgisayarda her an çalışan tek programdır.",
+          "ans": true,
+          "why": "Slayt 1.20."
+        },
+        {
+          "id": "kr-r2",
+          "level": "recognize",
+          "type": "mc",
+          "src": "book",
+          "q": "Hangisi işletim sistemiyle birlikte gelir ama çekirdeğin parçası <b>değildir</b>?",
+          "opts": [
+            "Kesmelerin işlenmesi",
+            "Sistem programları (ör. dosya yöneticisi, komut yorumlayıcı)",
+            "Bellek yönetimi",
+            "İşlem zamanlama"
+          ],
+          "ans": 1,
+          "why": "Sistem programları işletim sistemiyle gelir ama çekirdeğin dışında çalışır."
+        },
+        {
+          "id": "kr-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "\"The one program running at all times on the computer\" ifadesi ___ için kullanılır.",
+          "ans": [
+            "kernel",
+            "çekirdek",
+            "cekirdek"
+          ],
+          "why": "Slayt 1.20."
+        },
+        {
+          "id": "kr-w",
+          "level": "why",
+          "type": "open",
+          "q": "İşletim sisteminin tek, evrensel bir tanımı neden yoktur?",
+          "keypoints": [
+            "Çok farklı cihazlarda bulunur (ekmek kızartma makinesi, gemi, uzay aracı, TV, oyun konsolu)",
+            "Tasarımları ve kullanımları çok çeşitlidir",
+            "Bu yüzden en yaygın kabul gören tanım çekirdek tanımıdır"
+          ],
+          "why": "Slayt 1.18."
+        },
+        {
+          "id": "kr-h",
+          "level": "errorhunt",
+          "type": "mc",
+          "q": "Hangi ifade <b>hatalıdır</b>?",
+          "opts": [
+            "Çekirdek, sistem açık olduğu sürece çalışır",
+            "Bootstrap programı çekirdeği belleğe yükler",
+            "Web tarayıcı da çekirdeğin bir parçasıdır",
+            "Çekirdek dışındaki programlar sistem programı ya da uygulama programıdır"
+          ],
+          "ans": 2,
+          "why": "Web tarayıcı bir uygulama programıdır."
+        }
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap ve firmware",
+      "short": "Bootstrap",
+      "en": "Bootstrap program, firmware",
+      "slides": "1.21",
+      "curiosity": "Bilgisayar açılınca işletim sistemini belleğe kim yükler, o program nerede durur?",
+      "prereq": [
+        "kernel"
+      ],
+      "unlock": 2,
+      "analogy": null,
+      "visual": null,
+      "teach": "Bilgisayar açıldığında ya da yeniden başlatıldığında ilk çalışan program <b>bootstrap (ön yükleme) programıdır</b>. <b>ROM veya EEPROM</b> içinde saklanır ve bu tür yazılıma <b>firmware (üretici yazılımı)</b> denir. Sistemin tüm bileşenlerini (CPU registerları, aygıt denetleyicileri, bellek) başlangıç durumuna getirir, sonra <b>çekirdeği belleğe yükleyip çalıştırır</b>. Bundan sonra çekirdek sürekli çalışır.<br>Kitaptan ek bilgi: Modern bilgisayarlarda bu iş iki aşamalıdır. Önce firmware (BIOS ya da UEFI) çalışır, sonra diskteki önyükleyici (ör. GRUB) çekirdeği yükler.",
+      "items": [
+        {
+          "id": "bs-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Bilgisayar açıldığında işletim sistemini belleğe kim yükler?",
+          "opts": [
+            "Kullanıcı",
+            "Bootstrap programı",
+            "Çekirdeğin kendisi",
+            "Uygulama programları"
+          ],
+          "ans": 1,
+          "why": "Çekirdek kendini yükleyemez: açılışta bellekte henüz yoktur."
+        },
+        {
+          "id": "bs-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Bootstrap programı nerede saklanır?",
+          "opts": [
+            "Ana bellekte (RAM)",
+            "ROM veya EEPROM'da",
+            "Önbellekte",
+            "Registerlarda"
+          ],
+          "ans": 1,
+          "miss": {
+            "0": "RAM uçucudur, açılışta boştur."
+          },
+          "why": "Slayt 1.21."
+        },
+        {
+          "id": "bs-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Bootstrap programı, sistem çalıştığı sürece arka planda çalışmaya devam eder.",
+          "ans": false,
+          "why": "Bootstrap çekirdeği yükleyip başlattıktan sonra işi biter. Sürekli çalışan çekirdektir."
+        },
+        {
+          "id": "bs-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "ROM ya da EEPROM içinde saklanan bootstrap gibi yazılımlara ___ denir.",
+          "ans": [
+            "firmware",
+            "üretici yazılımı",
+            "uretici yazilimi",
+            "donanım yazılımı"
+          ],
+          "why": "Slayt 1.21."
+        },
+        {
+          "id": "bs-o",
+          "level": "recall",
+          "type": "order",
+          "q": "Açılış adımlarını sıraya koy.",
+          "ans": [
+            "Güç verilir ya da sistem yeniden başlatılır",
+            "Bootstrap programı çalışır",
+            "Sistem bileşenleri başlangıç durumuna getirilir",
+            "Çekirdek belleğe yüklenir",
+            "Çekirdek çalışmaya başlar ve olayları bekler"
+          ],
+          "why": "Slayt 1.21 ve 1.25."
+        },
+        {
+          "id": "bs-w",
+          "level": "why",
+          "type": "open",
+          "q": "Bootstrap programı neden RAM'de değil de ROM ya da EEPROM'da tutulur?",
+          "keypoints": [
+            "RAM uçucudur (volatile), güç kesilince içeriği silinir",
+            "Açılışta RAM boştur",
+            "ROM ve EEPROM kalıcıdır (nonvolatile)"
+          ],
+          "why": "Açılışta çalışacak kodun güç yokken de korunması gerekir."
+        }
+      ]
+    },
+    {
+      "id": "organizasyon",
+      "title": "Ortak veri yolu ve aygıt denetleyicisi",
+      "short": "Veri yolu",
+      "en": "Computer-system operation",
+      "slides": "1.22 – 1.24",
+      "curiosity": "CPU ve aygıtlar aynı belleği nasıl paylaşır?",
+      "prereq": [],
+      "unlock": 2,
+      "analogy": null,
+      "visual": {
+        "id": "machine",
+        "note": "CPU, aygıt denetleyicileri, ortak veri yolu ve bellekten oluşan temel şema. Kesme ve DMA görselleri de bunun üstüne kurulur."
+      },
+      "teach": "Bir veya daha fazla CPU ve <b>aygıt denetleyicileri</b>, <b>ortak bir veri yolu (bus)</b> üzerinden paylaşılan belleğe erişir. CPU'lar ve aygıtlar <b>aynı anda</b> çalışır ve <b>bellek döngüleri (memory cycles)</b> için yarışır.<br>Her aygıt denetleyicisi belirli bir aygıt türünden sorumludur ve bir <b>yerel tamponu (local buffer)</b> vardır. G/Ç'de veri aygıttan denetleyicinin yerel tamponuna gelir. CPU veriyi yerel tampon ile ana bellek arasında taşır. Denetleyici işin bittiğini CPU'ya bir <b>kesme</b> ile bildirir.<br>Kitaptan ek bilgi: İşletim sisteminde her denetleyici için bir <b>aygıt sürücüsü (device driver)</b> vardır. Sürücü denetleyiciyi tanır ve işletim sisteminin geri kalanına tek tip bir arayüz sunar.",
+      "items": [
+        {
+          "id": "or-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "CPU ve aygıtlar aynı belleği nasıl paylaşır?",
+          "opts": [
+            "Her aygıtın kendine ait ayrı bir ana belleği vardır",
+            "Ortak bir veri yolu (bus) üzerinden",
+            "Aygıtlar belleğe hiç erişemez",
+            "Sırayla: biri bitmeden diğeri açılmaz"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.23."
+        },
+        {
+          "id": "or-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Her aygıt denetleyicisinin yerel bir tamponu (local buffer) vardır.",
+          "ans": true,
+          "why": "Slayt 1.24."
+        },
+        {
+          "id": "or-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "CPU ve G/Ç aygıtları aynı anda çalışamaz.",
+          "ans": false,
+          "why": "G/Ç aygıtları ve CPU eşzamanlı çalışabilir (slayt 1.24)."
+        },
+        {
+          "id": "or-r3",
+          "level": "recognize",
+          "type": "mc",
+          "src": "book",
+          "q": "İşletim sisteminde bir aygıt denetleyicisini tanıyan ve işletim sisteminin geri kalanına tek tip arayüz sunan yazılım hangisidir?",
+          "opts": [
+            "Aygıt sürücüsü (device driver)",
+            "Bootstrap programı",
+            "Kesme vektörü",
+            "Uygulama programı"
+          ],
+          "ans": 0,
+          "why": "Her denetleyicinin bir sürücüsü vardır."
+        },
+        {
+          "id": "or-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "CPU'lar ve aygıtlar eşzamanlı çalıştığı için bellek ___ için yarışır.",
+          "ans": [
+            "döngüleri",
+            "döngüsü",
+            "dongüleri",
+            "donguleri",
+            "cycle",
+            "cycles"
+          ],
+          "why": "Slayt 1.23: memory cycles."
+        },
+        {
+          "id": "or-o",
+          "level": "apply",
+          "type": "order",
+          "q": "Bir aygıttan okunan verinin izlediği yolu sırala.",
+          "ans": [
+            "Veri aygıttan denetleyicinin yerel tamponuna gelir",
+            "Denetleyici işin bittiğini kesme ile CPU'ya bildirir",
+            "Veri yerel tampondan ana belleğe taşınır"
+          ],
+          "why": "Slayt 1.24."
+        },
+        {
+          "id": "or-e",
+          "level": "explain",
+          "type": "open",
+          "q": "Ortak veri yolu, aygıt denetleyicisi ve yerel tampon kavramlarını kullanarak verinin bir aygıttan belleğe nasıl geldiğini anlat.",
+          "keypoints": [
+            "CPU ve denetleyiciler ortak veri yolu ile belleğe bağlıdır",
+            "Her denetleyici bir aygıt türünden sorumludur",
+            "Veri önce denetleyicinin yerel tamponuna gelir",
+            "Denetleyici bitişi kesme ile bildirir",
+            "Veri tampondan ana belleğe taşınır"
+          ],
+          "why": "Slayt 1.23–1.24."
+        }
+      ]
+    },
+    {
+      "id": "kesme",
+      "title": "Kesme (interrupt)",
+      "short": "Kesme",
+      "en": "Interrupt",
+      "slides": "1.25 – 1.31",
+      "curiosity": "Klavyeye bastığını CPU nasıl öğrenir?",
+      "prereq": [
+        "organizasyon"
+      ],
+      "unlock": 2,
+      "analogy": "Kapıyı sürekli kontrol etmek yerine zilin çalmasını beklemek.",
+      "visual": {
+        "id": "interrupt-steps",
+        "note": "Adım adım kesme şeması: sinyal, adresin kaydı, vektör, servis rutini, geri dönüş. Kesme vektörü ve geri dönüş düğümleriyle ortak."
+      },
+      "teach": "İşletim sistemi çalışmaya başladıktan sonra <b>olayların oluşmasını bekler</b>. Bir olayın oluştuğu sisteme <b>kesme</b> ile bildirilir.<br><b>Donanım</b>, istediği an sistem veri yolu üzerinden CPU'ya kesme sinyali gönderebilir (ör. tuşa basıldı, disk okuması bitti). <b>Yazılım</b> ise <b>sistem çağrısı</b> ile kesme oluşturur.<br>Kesme gelince CPU o anki işini bırakır, kesilen işin adresini kaydeder, o kesmenin <b>kesme servis rutinini (ISR)</b> çalıştırır, sonra yarım kalan işine döner. İşletim sistemi bu nedenle <b>kesmelerle yönetilen (interrupt driven)</b> bir yapıdadır.",
+      "items": [
+        {
+          "id": "ks-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Klavyeye bastığını CPU nasıl öğrenir?",
+          "opts": [
+            "CPU klavyeyi sürekli kontrol eder",
+            "Klavye denetleyicisi CPU'ya bir sinyal (kesme) gönderir",
+            "İşletim sistemi bunu bir sonraki açılışta öğrenir",
+            "Kullanıcı bir komut yazınca öğrenir"
+          ],
+          "ans": 1,
+          "why": "Denetleyici, olay olduğunda CPU'ya kesme sinyali gönderir."
+        },
+        {
+          "id": "ks-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Donanım, sistem veri yolu üzerinden istediği zaman CPU'ya kesme gönderebilir.",
+          "ans": true,
+          "why": "Slayt 1.25."
+        },
+        {
+          "id": "ks-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Kesmeler yalnızca donanımdan gelir; yazılım kesme oluşturamaz.",
+          "ans": false,
+          "why": "Yazılım, sistem çağrısı ile kesme oluşturur (slayt 1.25)."
+        },
+        {
+          "id": "ks-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Bir kesme oluştuğunda yapılması gereken işlemleri içeren komutların bütününe kesme ___ ___ denir.",
+          "ans": [
+            "servis rutini",
+            "isr",
+            "interrupt service routine"
+          ],
+          "why": "Slayt 1.25."
+        },
+        {
+          "id": "ks-c2",
+          "level": "cued",
+          "type": "fill",
+          "q": "İşletim sistemi olayları kesmeler aracılığıyla öğrendiği için ___ bir yapıdadır.",
+          "ans": [
+            "interrupt driven",
+            "kesmelere dayalı",
+            "kesmelere dayali",
+            "kesmelerle yönetilen",
+            "kesmelerle yonetilen"
+          ],
+          "why": "Slayt 1.28 ve 1.57."
+        },
+        {
+          "id": "ks-o",
+          "level": "recall",
+          "type": "order",
+          "q": "Bir kesme geldiğinde olanları sıraya koy.",
+          "ans": [
+            "CPU o anki işini bırakır",
+            "Kesilen işin adresi (ve registerlar) kaydedilir",
+            "Kontrol, kesme vektörü ile servis rutinine aktarılır",
+            "Servis rutini çalışır",
+            "Kaydedilen adres geri yüklenir ve iş kaldığı yerden devam eder"
+          ],
+          "why": "Slayt 1.26–1.28."
+        },
+        {
+          "id": "ks-w",
+          "level": "why",
+          "type": "open",
+          "src": "book",
+          "q": "Kesmeler olmasaydı CPU bir aygıtın işinin bittiğini nasıl anlardı ve bunun bedeli ne olurdu?",
+          "keypoints": [
+            "Aygıtı sürekli kontrol etmesi (yoklaması) gerekirdi",
+            "Bu beklemede CPU zamanı boşa harcanır (busy waiting)",
+            "Kesme sayesinde CPU bu sırada başka iş yapabilir"
+          ],
+          "why": "Kesmeler, CPU'nun aygıtı beklemeden başka işlere devam etmesini sağlar."
+        },
+        {
+          "id": "ks-e",
+          "level": "explain",
+          "type": "open",
+          "q": "Klavyeye bastığın andan karakterin programa ulaştığı ana kadar kesme mekanizmasını adım adım anlat.",
+          "keypoints": [
+            "Denetleyici karakteri tamponuna alır ve kesme sinyali gönderir",
+            "CPU işini bırakır, adres ve registerlar kaydedilir",
+            "Kesme vektörü ile doğru servis rutinine gidilir",
+            "Servis rutini karakteri belleğe alır",
+            "Kayıtlı adres geri yüklenir, program devam eder"
+          ],
+          "why": "Kesmenin bütün adımları."
+        }
+      ]
+    },
+    {
+      "id": "vektor",
+      "title": "Kesme vektörü ve servis rutini",
+      "short": "Vektör",
+      "en": "Interrupt vector",
+      "slides": "1.26, 1.28",
+      "curiosity": "CPU, hangi kesme için hangi kodu çalıştıracağını nereden bilir?",
+      "prereq": [
+        "kesme"
+      ],
+      "unlock": 3,
+      "analogy": null,
+      "visual": {
+        "id": "interrupt-steps",
+        "note": "Ortak kesme şemasının vektör adımı."
+      },
+      "teach": "Kesmelerin hızlı ele alınması için her kesme kaynağına önceden belirlenmiş bir numara verilir ve bir işaret tablosu kullanılır. <b>Düşük bellek alanında</b> (belleğin 0 adresine yakın bölümünde) tutulan bu tablo, aygıtların <b>kesme servis rutinlerinin başlangıç adreslerini</b> içerir. Bu tabloya <b>kesme vektörü (interrupt vector)</b> denir.<br>Kesmenin numarası tabloda satır numarası gibi kullanılır: 33 numaralı kesme gelirse 33. satırdaki adrese atlanır.<br>Kitaptan ek bilgi: Dar anlamda \"vektör\" tablodaki tek bir adrestir, tablonun adı ise IVT'dir (Interrupt Vector Table). Modern işlemcilerde tablo düşük bellekte olmak zorunda değildir; başlangıç adresi özel bir registerda tutulur.",
+      "items": [
+        {
+          "id": "vk-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "CPU, hangi kesme için hangi kodu çalıştıracağını nereden bilir?",
+          "opts": [
+            "Her seferinde bütün belleği tarar",
+            "Kesmenin numarasıyla bir adres tablosuna bakar",
+            "Kullanıcıya sorar",
+            "Rastgele bir rutini dener"
+          ],
+          "ans": 1,
+          "why": "Kesme vektörü bu iş içindir."
+        },
+        {
+          "id": "vk-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Kesme vektörü nedir?",
+          "opts": [
+            "Kesme servis rutinlerinin başlangıç adreslerini tutan tablo",
+            "Kesmeleri öncelik sırasına koyan donanım",
+            "Kesilen programın registerlarını tutan yığın",
+            "Aygıtların durumunu tutan tablo"
+          ],
+          "ans": 0,
+          "miss": {
+            "2": "Registerlar ve dönüş adresi yığında (stack) tutulur.",
+            "3": "Bu, aygıt durum tablosudur."
+          },
+          "why": "Slayt 1.26."
+        },
+        {
+          "id": "vk-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Kesme vektörü, belleğin düşük adresli bölümünde tutulur.",
+          "ans": true,
+          "why": "Slayt 1.26: düşük bellek alanı."
+        },
+        {
+          "id": "vk-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Kesme vektörü, aygıtların kesme ___ ___ başlangıç adreslerini tutar.",
+          "ans": [
+            "servis rutinlerinin",
+            "servis rutinleri",
+            "isr"
+          ],
+          "why": "Slayt 1.26 ve 1.28."
+        },
+        {
+          "id": "vk-a1",
+          "level": "apply",
+          "type": "mc",
+          "q": "Kesme vektörünün 33. satırında 0x5000 adresi yazıyor. 33 numaralı kesme geldiğinde ne olur?",
+          "opts": [
+            "CPU, 0x5000 adresindeki servis rutinine atlar",
+            "CPU 33. aygıtı sorgular",
+            "0x5000 numaralı bir kesme üretilir",
+            "Kesme yok sayılır"
+          ],
+          "ans": 0,
+          "why": "Kesme numarası satırı, satırdaki adres de rutini gösterir."
+        },
+        {
+          "id": "vk-h",
+          "level": "errorhunt",
+          "type": "mc",
+          "q": "Hangi ifade <b>hatalıdır</b>?",
+          "opts": [
+            "Kesme vektörü düşük bellek alanında tutulur",
+            "Kesmenin numarası, tabloda hangi satıra bakılacağını gösterir",
+            "Kesme vektörü, kesilen programın dönüş adresini saklar",
+            "Vektör sayesinde kesmeler hızlı ele alınır"
+          ],
+          "ans": 2,
+          "why": "Dönüş adresi yığında saklanır. Vektörde servis rutinlerinin adresleri vardır."
+        }
+      ]
+    },
+    {
+      "id": "geri-donus",
+      "title": "Kesilen işe geri dönüş",
+      "short": "Geri dönüş",
+      "en": "Saving and restoring state",
+      "slides": "1.27, 1.30",
+      "curiosity": "Kesme bitince CPU kaldığı yeri nasıl hatırlar?",
+      "prereq": [
+        "vektor"
+      ],
+      "unlock": 3,
+      "analogy": "Kitaba ayraç koymak: ayraç program sayacının kaydedilen değeridir.",
+      "visual": {
+        "id": "interrupt-steps",
+        "note": "Ortak kesme şemasının kaydetme ve geri yükleme adımları."
+      },
+      "teach": "Kesme mimarisi, <b>kesilen işin adresini kaydetmek</b> zorundadır. Yeni sistemler bu adresi <b>yığına (stack)</b> yazar. İşletim sistemi CPU'nun durumunu korumak için <b>registerları ve program sayacını (PC)</b> saklar.<br>Servis rutini bitince kaydedilen adres <b>program sayacına geri yüklenir</b> ve yarım kalan iş kaldığı yerden devam eder. Kesilen program kesildiğini fark etmez.",
+      "items": [
+        {
+          "id": "gd-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Kesme bitince CPU kaldığı yeri nasıl hatırlar?",
+          "opts": [
+            "Programı baştan çalıştırır",
+            "Kesmeden önce kaydedilen adresi program sayacına geri yükler",
+            "Kullanıcı programı yeniden başlatır",
+            "Hatırlamaz; yarım kalan iş kaybolur"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "gd-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Yeni sistemler kesilen işin adresini nereye kaydeder?",
+          "opts": [
+            "Yığına (stack)",
+            "Kesme vektörüne",
+            "Diske",
+            "Aygıt durum tablosuna"
+          ],
+          "ans": 0,
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "gd-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Kesme işlenirken yalnızca program sayacı saklanır; registerların korunmasına gerek yoktur.",
+          "ans": false,
+          "why": "Registerlar da saklanır (slayt 1.30)."
+        },
+        {
+          "id": "gd-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Kesme işlendikten sonra kurtarılan adres ___ ___ yüklenir.",
+          "ans": [
+            "program sayacına",
+            "program sayacina",
+            "pc",
+            "program counter"
+          ],
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "gd-a1",
+          "level": "apply",
+          "type": "mc",
+          "q": "Program sayacı 105'i gösterirken bir kesme geldi; servis rutini 500 adresinde. Rutin bitince program sayacı kaç olur?",
+          "opts": [
+            "500",
+            "105",
+            "0",
+            "501"
+          ],
+          "ans": 1,
+          "why": "Kaydedilen 105 geri yüklenir ve program oradan devam eder."
+        },
+        {
+          "id": "gd-w",
+          "level": "why",
+          "type": "open",
+          "q": "Dönüş adresi ve registerlar kaydedilmeseydi ne olurdu?",
+          "keypoints": [
+            "Program kaldığı yeri bilemezdi",
+            "Servis rutini registerları değiştirir; program yanlış değerlerle devam ederdi",
+            "Kesilen program bozulurdu"
+          ],
+          "why": "Kayıt, kesilen programın hiçbir şey olmamış gibi devam etmesini sağlar."
+        }
+      ]
+    },
+    {
+      "id": "oncelik",
+      "title": "Öncelik ve maskeleme",
+      "short": "Öncelik",
+      "en": "Interrupt priority and masking",
+      "slides": "1.27",
+      "curiosity": "Aynı anda iki kesme gelirse ne olur?",
+      "prereq": [
+        "kesme"
+      ],
+      "unlock": 3,
+      "analogy": null,
+      "visual": null,
+      "teach": "İşletim sistemi bir kesmeyi işlerken <b>diğer kesmeler devre dışı bırakılabilir (maskelenir)</b>; işlenen kesme bitince tekrar etkinleşir. Kesmelerin önemlerine göre <b>öncelikleri</b> vardır: aynı anda birden çok kesme gelirse <b>yüksek öncelikli olan önce işlenir</b>, diğerleri maskelenir.<br>Kitaptan ek bilgi: Bu sayede acil bir olay önemsiz bir olay yüzünden bekletilmez. Donanım hatası gibi çok kritik bazı kesmeler <b>maskelenemez</b> (non-maskable interrupt).",
+      "items": [
+        {
+          "id": "on-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Aynı anda bir klavye kesmesi ve bir donanım hatası kesmesi gelirse ne olur?",
+          "opts": [
+            "Önce gelen işlenir; öncelik diye bir şey yoktur",
+            "Önceliği yüksek olan önce işlenir, diğeri bekletilir",
+            "İkisi de yok sayılır",
+            "İkisi aynı anda işlenir"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "on-r1",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Bir kesme işlenirken diğer kesmeler devre dışı bırakılabilir.",
+          "ans": true,
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "on-r2",
+          "level": "recognize",
+          "type": "tf",
+          "src": "book",
+          "q": "Bazı çok kritik kesmeler maskelenemez.",
+          "ans": true,
+          "why": "Non-maskable interrupt (NMI), örneğin bazı donanım hataları."
+        },
+        {
+          "id": "on-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Aynı anda birden çok kesme gelirse yüksek öncelikli olan önce işlenir, diğerleri ___.",
+          "ans": [
+            "maskelenir",
+            "maskeleniyor"
+          ],
+          "why": "Slayt 1.27."
+        },
+        {
+          "id": "on-a1",
+          "level": "apply",
+          "type": "mc",
+          "q": "Yüksek öncelikli bir disk kesmesi işlenirken düşük öncelikli bir klavye kesmesi geliyor. Ne olur?",
+          "opts": [
+            "Disk rutini yarıda kesilir, önce klavye işlenir",
+            "Klavye kesmesi maskelenir; disk rutini bitince ele alınır",
+            "Klavye kesmesi kalıcı olarak kaybolur",
+            "Sistem yeniden başlar"
+          ],
+          "ans": 1,
+          "why": "Düşük öncelikli kesme maskelenir, kaybolmaz; sonra işlenir."
+        },
+        {
+          "id": "on-w",
+          "level": "why",
+          "type": "open",
+          "q": "Kesmelere neden öncelik verilir?",
+          "keypoints": [
+            "Kesmelerin önemi farklıdır",
+            "Acil olaylar önemsiz olaylar yüzünden beklememelidir",
+            "Düşük öncelikliler maskelenir ve sonra işlenir"
+          ],
+          "why": "Slayt 1.27."
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "title": "Trap (exception)",
+      "short": "Trap",
+      "en": "Trap, exception",
+      "slides": "1.27, 1.28, 1.57",
+      "curiosity": "Sıfıra bölme hatası da bir kesme midir?",
+      "prereq": [
+        "kesme"
+      ],
+      "unlock": 3,
+      "analogy": null,
+      "visual": null,
+      "teach": "<b>Trap</b> (tuzak) ya da <b>exception</b> (istisna), <b>yazılımın oluşturduğu bir kesmedir</b>. İki nedenle oluşur:<br>1. Bir <b>hata</b>: sıfıra bölme, geçersiz bellek erişimi.<br>2. Bir <b>kullanıcı isteği</b>: programın işletim sisteminden hizmet istemesi, yani <b>sistem çağrısı</b>.<br>Donanım kesmesi dışarıdan, bir aygıttan gelir. Trap ise çalışan programın kendisinden doğar.",
+      "items": [
+        {
+          "id": "tr-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Bir program sıfıra bölme yaptığında ne olur?",
+          "opts": [
+            "Hiçbir şey olmaz",
+            "Yazılım bir kesme (trap) oluşturur ve kontrol işletim sistemine geçer",
+            "Donanım kendini kapatır",
+            "Sonuç 0 kabul edilir"
+          ],
+          "ans": 1,
+          "why": "Sıfıra bölme bir trap örneğidir (slayt 1.27)."
+        },
+        {
+          "id": "tr-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Trap (exception) nedir?",
+          "opts": [
+            "Bir aygıttan gelen donanım kesmesi",
+            "Bir hata ya da kullanıcı isteği yüzünden yazılımın oluşturduğu kesme",
+            "Maskelenmiş bir kesme",
+            "Kesme vektörü tablosu"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.28."
+        },
+        {
+          "id": "tr-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Bir hata ya da kullanıcı isteği yüzünden yazılım tarafından oluşturulan kesmeye ___ ya da exception denir.",
+          "ans": [
+            "trap",
+            "tuzak"
+          ],
+          "why": "Slayt 1.28."
+        },
+        {
+          "id": "tr-a1",
+          "level": "apply",
+          "type": "classify",
+          "q": "Her olayı kesmenin türüne göre sınıflandır.",
+          "classes": [
+            "Donanım kesmesi",
+            "Trap (yazılım kesmesi)"
+          ],
+          "ans": {
+            "Klavyeye basılması": "Donanım kesmesi",
+            "Disk okumasının bitmesi": "Donanım kesmesi",
+            "Sıfıra bölme": "Trap (yazılım kesmesi)",
+            "Geçersiz bellek erişimi": "Trap (yazılım kesmesi)",
+            "Programın dosya açmak için sistem çağrısı yapması": "Trap (yazılım kesmesi)"
+          },
+          "why": "Dışarıdan, bir aygıttan gelen donanım kesmesidir. Programın kendi davranışından doğan trap'tir."
+        },
+        {
+          "id": "tr-w",
+          "level": "why",
+          "type": "open",
+          "src": "book",
+          "q": "Sistem çağrılarının bir trap ile yapılmasının amacı nedir?",
+          "keypoints": [
+            "Program işletim sisteminin koduna doğrudan atlayamaz",
+            "Trap, kontrolü belirli ve güvenli bir giriş noktasından işletim sistemine verir",
+            "Bu konu çift modlu çalışmada devam eder"
+          ],
+          "why": "Çift modlu çalışma Harita 3'te."
+        },
+        {
+          "id": "tr-h",
+          "level": "errorhunt",
+          "type": "mc",
+          "q": "Hangi ifade <b>hatalıdır</b>?",
+          "opts": [
+            "Sistem çağrısı trap ile yapılır",
+            "Sıfıra bölme bir trap oluşturur",
+            "Trap yalnızca donanım arızalarında oluşur",
+            "Trap da kesme mekanizmasıyla işletim sistemine ulaşır"
+          ],
+          "ans": 2,
+          "why": "Trap yazılımdan doğar: program hatası ya da kullanıcı isteği."
+        }
+      ]
+    },
+    {
+      "id": "polling-vectored",
+      "title": "Polling ve vectored kesme",
+      "short": "Polling",
+      "en": "Polling vs vectored interrupt",
+      "slides": "1.30",
+      "curiosity": "Kesmeyi hangi aygıtın gönderdiğini bulmanın iki yolu nedir?",
+      "prereq": [
+        "vektor"
+      ],
+      "unlock": 4,
+      "analogy": "Herkese tek tek \"sen mi çağırdın?\" diye sormak ya da arayanın numarasını ekranda görmek.",
+      "visual": null,
+      "teach": "Kesme gelince önce hangi tür kesme olduğu belirlenmelidir. Slayt iki yol sayar; ayrıntılar kitaptandır.<br><b>Polling (yoklama):</b> İşletim sistemi aygıtları <b>tek tek sorgulayarak</b> kesmeyi kimin ürettiğini bulur. Basittir ama aygıt sayısı arttıkça yavaşlar.<br><b>Vectored interrupt:</b> Kesmeyle birlikte bir <b>numara</b> gelir. Numara kesme vektöründe doğru rutinin adresini gösterir, sorgulama gerekmez. Hızlıdır.<br>Bunlar <b>iki alternatif yoldur</b>, art arda yapılan iki adım değildir.<br>Dikkat: Buradaki polling, kesme geldikten sonra göndereni bulmak içindir. Kesmesiz G/Ç'de CPU'nun aygıtı sürekli kontrol etmesi (busy waiting) başka bir şeydir.",
+      "items": [
+        {
+          "id": "pv-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Kesmeyi hangi aygıtın gönderdiğini bulmanın bir yolu hangisidir?",
+          "opts": [
+            "Aygıtları tek tek sorgulamak",
+            "Bilgisayarı yeniden başlatmak",
+            "Kullanıcıya sormak",
+            "Belleği temizlemek"
+          ],
+          "ans": 0,
+          "why": "Bu yöntemin adı polling'dir."
+        },
+        {
+          "id": "pv-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Kesmeyle birlikte gelen numaranın tablodaki doğru rutini doğrudan gösterdiği yöntem hangisidir?",
+          "opts": [
+            "Polling",
+            "Vectored interrupt",
+            "DMA",
+            "Bootstrap"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.30."
+        },
+        {
+          "id": "pv-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Polling ve vectored interrupt, bir kesmenin işlenmesinde art arda yapılan iki adımdır.",
+          "ans": false,
+          "why": "İkisi aynı soruyu (kesme kimden geldi?) cevaplayan iki alternatif yöntemdir."
+        },
+        {
+          "id": "pv-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "İşletim sisteminin aygıtları tek tek sorgulayarak kesmeyi kimin ürettiğini bulduğu yönteme ___ denir.",
+          "ans": [
+            "polling",
+            "yoklama"
+          ],
+          "why": "Slayt 1.30."
+        },
+        {
+          "id": "pv-a1",
+          "level": "apply",
+          "type": "mc",
+          "src": "book",
+          "q": "Sistemde 200 aygıt var ve kesmeler çok sık geliyor. Hangi yöntem daha uygundur?",
+          "opts": [
+            "Polling, çünkü daha basittir",
+            "Vectored interrupt, çünkü sorgulama yapmadan doğrudan rutine gider",
+            "İkisi aynı hızdadır",
+            "Hiçbiri; kesmeler kapatılmalıdır"
+          ],
+          "ans": 1,
+          "why": "Polling'de süre aygıt sayısıyla artar."
+        },
+        {
+          "id": "pv-w",
+          "level": "why",
+          "type": "open",
+          "src": "book",
+          "q": "Vectored interrupt neden polling'den hızlıdır?",
+          "keypoints": [
+            "Polling'de aygıtlar sırayla sorgulanır; süre aygıt sayısıyla artar",
+            "Vectored'da kesme numarası doğrudan tablodaki satırı gösterir",
+            "Sorgulama adımı tamamen atlanır"
+          ],
+          "why": "Kitap 1.2.1."
+        }
+      ]
+    },
+    {
+      "id": "senkron-asenkron",
+      "title": "Senkron ve asenkron G/Ç",
+      "short": "Senkron G/Ç",
+      "en": "Synchronous and asynchronous I/O",
+      "slides": "1.32 – 1.34",
+      "curiosity": "Bir program dosya okurken beklemek zorunda mı?",
+      "prereq": [
+        "kesme"
+      ],
+      "unlock": 4,
+      "analogy": "Kasada sıranı beklemek ya da sıra numarası alıp alışverişe devam etmek.",
+      "visual": {
+        "id": "io-timelines",
+        "note": "İki zaman çizelgesi yan yana: program bekliyor mu, devam mı ediyor?"
+      },
+      "teach": "Uygulamalar G/Ç'yi doğrudan değil, <b>işletim sistemi üzerinden</b> yapar: uygulama → <b>sistem çağrısı</b> → <b>aygıt sürücüsü</b> → aygıt denetleyicisi → aygıt.<br>G/Ç başladıktan sonra iki yol vardır:<br><b>Senkron (bloklayıcı):</b> Kontrol kullanıcı programına ancak <b>G/Ç tamamlanınca</b> döner. Wait komutu CPU'yu bir sonraki kesmeye kadar boşta bırakır ya da bir bekleme döngüsü (wait loop) bellek erişimi için çekişme yaratır. Aynı anda en fazla <b>bir</b> G/Ç isteği karşılanır.<br><b>Asenkron (bloklamayan):</b> Kontrol, G/Ç'nin bitmesini <b>beklemeden</b> programa döner. Program isterse bir sistem çağrısıyla bitmesini bekleyebilir.",
+      "items": [
+        {
+          "id": "sa-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "Bir program dosya okurken beklemek zorunda mıdır?",
+          "opts": [
+            "Evet, her zaman bekler",
+            "Hayır; G/Ç türüne göre ya bekler ya da işine devam eder",
+            "Hayır, okuma anında biter",
+            "Yalnızca ağdan okurken bekler"
+          ],
+          "ans": 1,
+          "why": "Senkron G/Ç'de bekler, asenkron G/Ç'de beklemez."
+        },
+        {
+          "id": "sa-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Senkron (bloklayıcı) G/Ç'de kontrol kullanıcı programına ne zaman döner?",
+          "opts": [
+            "G/Ç başlar başlamaz",
+            "G/Ç tamamlandıktan sonra",
+            "Bir sonraki açılışta",
+            "Kullanıcı bir tuşa basınca"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.32."
+        },
+        {
+          "id": "sa-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Asenkron G/Ç'de program, G/Ç'nin tamamlanmasını beklemeden çalışmaya devam eder.",
+          "ans": true,
+          "why": "Slayt 1.32."
+        },
+        {
+          "id": "sa-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Senkron G/Ç'de ___ komutu CPU'yu bir sonraki kesmeye kadar boşta (idle) bırakır.",
+          "ans": [
+            "wait",
+            "bekle"
+          ],
+          "why": "Slayt 1.34."
+        },
+        {
+          "id": "sa-o",
+          "level": "recall",
+          "type": "order",
+          "q": "Bir uygulamanın G/Ç isteği aygıta hangi sırayla ulaşır?",
+          "ans": [
+            "Uygulama",
+            "Sistem çağrısı rutini",
+            "Aygıt sürücüsü",
+            "Aygıt denetleyicisi",
+            "Aygıt"
+          ],
+          "why": "Slayt 1.33."
+        },
+        {
+          "id": "sa-a1",
+          "level": "apply",
+          "type": "classify",
+          "q": "Her özelliği G/Ç türüne göre sınıflandır.",
+          "classes": [
+            "Senkron",
+            "Asenkron"
+          ],
+          "ans": {
+            "Kontrol G/Ç bitince programa döner": "Senkron",
+            "Aynı anda en fazla bir G/Ç isteği karşılanır": "Senkron",
+            "Program G/Ç sürerken başka işler yapabilir": "Asenkron",
+            "Birden çok isteği izlemek için aygıt durum tablosu gerekir": "Asenkron"
+          },
+          "why": "Slayt 1.32–1.34."
+        },
+        {
+          "id": "sa-w",
+          "level": "why",
+          "type": "open",
+          "q": "Senkron G/Ç'nin dezavantajı nedir?",
+          "keypoints": [
+            "Program G/Ç bitene kadar bekler",
+            "CPU boşta kalır ya da bekleme döngüsü belleğe erişim için çekişme yaratır",
+            "Aynı anda tek G/Ç yapılabilir, verim düşer"
+          ],
+          "why": "Slayt 1.34."
+        }
+      ]
+    },
+    {
+      "id": "aygit-tablosu",
+      "title": "Aygıt durum tablosu",
+      "short": "Aygıt tablosu",
+      "en": "Device-status table",
+      "slides": "1.34",
+      "curiosity": "İşletim sistemi onlarca aygıtın durumunu nerede tutar?",
+      "prereq": [
+        "senkron-asenkron"
+      ],
+      "unlock": 4,
+      "analogy": null,
+      "visual": null,
+      "teach": "Asenkron G/Ç'de aynı anda birçok istek sürebilir. İşletim sistemi bunları izlemek için <b>aygıt durum tablosu (device-status table)</b> kullanır: her G/Ç aygıtı için bir girdi vardır ve bu girdi aygıtın <b>tipini, adresini ve durumunu</b> (boşta, meşgul…) gösterir.<br>Bir kesme gelince işletim sistemi tabloda ilgili aygıtın girdisine gider ve girdiyi kesmeyi yansıtacak şekilde günceller.<br>Kitaptan ek bilgi: Meşgul bir aygıt için bekleyen istekler, o aygıtın girdisine bağlı bir <b>bekleme kuyruğunda</b> tutulur.",
+      "items": [
+        {
+          "id": "at-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "İşletim sistemi onlarca aygıtın o anki durumunu nerede izler?",
+          "opts": [
+            "Aygıt durum tablosunda",
+            "Kesme vektöründe",
+            "Bootstrap programında",
+            "Yığında"
+          ],
+          "ans": 0,
+          "why": "Slayt 1.34."
+        },
+        {
+          "id": "at-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "Aygıt durum tablosunun bir girdisinde hangisi <b>bulunmaz</b>?",
+          "opts": [
+            "Aygıtın tipi",
+            "Aygıtın adresi",
+            "Aygıtın durumu",
+            "Aygıtın kesme servis rutininin kodu"
+          ],
+          "ans": 3,
+          "why": "Girdi tip, adres ve durumu tutar. Servis rutinine ait adres kesme vektöründedir."
+        },
+        {
+          "id": "at-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "Aygıt durum tablosu, kesme servis rutinlerinin adreslerini tutar.",
+          "ans": false,
+          "why": "Rutinlerin adreslerini kesme vektörü tutar."
+        },
+        {
+          "id": "at-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "Her G/Ç aygıtının tipini, adresini ve durumunu tutan tabloya aygıt ___ ___ denir.",
+          "ans": [
+            "durum tablosu",
+            "device status table",
+            "device-status table"
+          ],
+          "why": "Slayt 1.34."
+        },
+        {
+          "id": "at-a1",
+          "level": "apply",
+          "type": "mc",
+          "src": "book",
+          "q": "Yazıcı meşgulken iki program daha yazdırmak istiyor. Bu istekler nerede tutulur?",
+          "opts": [
+            "Yazıcının aygıt durum tablosu girdisine bağlı bekleme kuyruğunda",
+            "Kesme vektöründe",
+            "Bootstrap programında",
+            "Hiçbir yerde; istekler reddedilir"
+          ],
+          "ans": 0,
+          "why": "Kitap 1.2.3: her girdinin bir istek kuyruğu olabilir."
+        },
+        {
+          "id": "at-w",
+          "level": "why",
+          "type": "open",
+          "q": "Senkron G/Ç'de aygıt durum tablosuna neden gerek yokken asenkron G/Ç'de gerekir?",
+          "keypoints": [
+            "Senkronda aynı anda tek G/Ç isteği vardır",
+            "Asenkronda birçok istek aynı anda sürer",
+            "Hangi aygıtın meşgul olduğunu ve hangi işin bittiğini izlemek gerekir"
+          ],
+          "why": "Slayt 1.34."
+        }
+      ]
+    },
+    {
+      "id": "dma",
+      "title": "Doğrudan bellek erişimi (DMA)",
+      "short": "DMA",
+      "en": "Direct Memory Access",
+      "slides": "1.35 – 1.37",
+      "curiosity": "1 MB veri okunurken CPU neden 1 milyon kez rahatsız edilmez?",
+      "prereq": [
+        "organizasyon",
+        "senkron-asenkron"
+      ],
+      "unlock": 4,
+      "analogy": "Kolileri tek tek elle taşımak ya da hepsini bir kamyonla göndermek.",
+      "visual": {
+        "id": "dma-race",
+        "note": "Bayt başına kesme ile blok başına tek kesmenin sayaç karşılaştırması. Temel bilgisayar şemasını kullanır."
+      },
+      "teach": "<b>DMA (Doğrudan Bellek Erişimi)</b> ile aygıt denetleyicisi veri bloklarını <b>CPU müdahalesi olmadan</b> doğrudan aygıt tamponundan ana belleğe aktarır. <b>Bayt başına bir kesme yerine blok başına yalnızca bir kesme</b> üretilir.<br>İşleyiş:<br>1. CPU, G/Ç modülünü belleğe yazma ya da bellekten okuma ile <b>yetkilendirir</b>.<br>2. Aktarım sırasında sorumluluğu devreder.<br>3. Bu sırada CPU <b>başka işler</b> yapabilir.<br>Kitaptan ek bilgi: DMA, disk ve ağ kartı gibi bellek hızına yakın veri aktaran <b>yüksek hızlı aygıtlarda</b> kullanılır.",
+      "items": [
+        {
+          "id": "dm-p",
+          "level": "pretest",
+          "type": "mc",
+          "q": "1 MB veri diskten okunurken CPU neden 1 milyon kez rahatsız edilmez?",
+          "opts": [
+            "Disk veriyi sıkıştırır",
+            "Denetleyici bloğu doğrudan belleğe aktarır ve sonunda tek kesme üretir",
+            "CPU okumayı hiç fark etmez",
+            "Veri doğrudan CPU registerlarına yazılır"
+          ],
+          "ans": 1,
+          "why": "DMA'da blok başına bir kesme üretilir."
+        },
+        {
+          "id": "dm-r1",
+          "level": "recognize",
+          "type": "mc",
+          "q": "DMA kullanıldığında kaç kesme üretilir?",
+          "opts": [
+            "Bayt başına bir",
+            "Blok başına bir",
+            "Hiç",
+            "Word başına bir"
+          ],
+          "ans": 1,
+          "why": "Slayt 1.35."
+        },
+        {
+          "id": "dm-r2",
+          "level": "recognize",
+          "type": "tf",
+          "q": "DMA aktarımı sırasında CPU başka işler yapabilir.",
+          "ans": true,
+          "why": "Slayt 1.36."
+        },
+        {
+          "id": "dm-c1",
+          "level": "cued",
+          "type": "fill",
+          "q": "DMA ile aygıt denetleyicisi veri bloklarını ___ müdahalesi olmadan doğrudan ana belleğe aktarır.",
+          "ans": [
+            "cpu",
+            "işlemci",
+            "islemci",
+            "mikroişlemci"
+          ],
+          "why": "Slayt 1.35."
+        },
+        {
+          "id": "dm-a1",
+          "level": "apply",
+          "type": "mc",
+          "q": "4 KB'lık bir blok aktarılıyor. DMA olmadan bayt başına kesme kullanılsaydı yaklaşık kaç kesme olurdu, DMA ile kaç?",
+          "opts": [
+            "4096 ve 1",
+            "4 ve 1",
+            "1 ve 4096",
+            "4096 ve 4096"
+          ],
+          "ans": 0,
+          "why": "4 KB = 4096 bayt. Bayt başına 4096 kesme, DMA ile blok başına 1 kesme."
+        },
+        {
+          "id": "dm-w",
+          "level": "why",
+          "type": "open",
+          "src": "book",
+          "q": "DMA neden özellikle yüksek hızlı aygıtlar için gereklidir?",
+          "keypoints": [
+            "Hızlı aygıtta bayt başına kesme sayısı çok büyük olur",
+            "CPU zamanının çoğu kesme işlemeye gider",
+            "Blok başına tek kesme bu yükü ortadan kaldırır"
+          ],
+          "why": "Kitap 1.2.3."
+        },
+        {
+          "id": "dm-h",
+          "level": "errorhunt",
+          "type": "mc",
+          "q": "Hangi ifade <b>hatalıdır</b>?",
+          "opts": [
+            "DMA'da CPU, G/Ç modülünü belleğe erişmesi için yetkilendirir",
+            "DMA'da veri, CPU registerları üzerinden belleğe taşınır",
+            "DMA'da blok başına bir kesme üretilir",
+            "DMA aktarımı sırasında CPU başka işler yapabilir"
+          ],
+          "ans": 1,
+          "why": "DMA'nın amacı tam olarak bu: veri CPU'dan geçmeden doğrudan belleğe gider."
+        },
+        {
+          "id": "dm-e",
+          "level": "explain",
+          "type": "open",
+          "q": "DMA'yı, DMA'sız G/Ç ile karşılaştırarak anlat.",
+          "keypoints": [
+            "DMA'sız G/Ç'de her bayt için kesme olur ve CPU veriyi taşır",
+            "DMA'da CPU yalnızca aktarımı başlatır ve yetki verir",
+            "Denetleyici bloğu doğrudan belleğe yazar",
+            "Sonda tek kesme gelir",
+            "CPU arada başka işler yapar"
+          ],
+          "why": "Slayt 1.35–1.36."
+        }
+      ]
+    }
+  ]
+}

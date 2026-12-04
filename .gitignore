@@ -1,0 +1,3 @@
+# Ders PDF'leri yalnızca yerelde kaynak olarak durur, depoya girmez
+*.pdf
+.claude/settings.local.json
