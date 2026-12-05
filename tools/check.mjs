@@ -8,8 +8,16 @@ const TYPES = ['mc', 'tf', 'fill', 'order', 'classify', 'open'];
 const VISUALS = [...readFileSync('js/visuals.js', 'utf8').matchAll(/V\['([^']+)'\]\s*=/g)].map((m) => m[1]);
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.json') ? [p] : []; });
-const files = process.argv.slice(2).length ? process.argv.slice(2) : walk('content');
+const files = process.argv.slice(2).length ? process.argv.slice(2) : walk('content').filter((f) => !f.endsWith('courses.json'));
 let errors = 0, warns = 0;
+
+// courses.json: listelenen haritalar var mı, listelenmeyen harita var mı
+{
+  const idx = JSON.parse(readFileSync('content/courses.json', 'utf8'));
+  const listed = new Set(idx.courses.flatMap((c) => c.maps.map((m) => join('content', c.id, m + '.json'))));
+  for (const f of listed) try { statSync(f); } catch { errors++; console.log(`HATA  courses.json: harita dosyası yok: ${f}`); }
+  for (const f of walk('content').filter((f) => !f.endsWith('courses.json'))) if (!listed.has(f)) { warns++; console.log(`uyarı ${f}: courses.json'da listelenmemiş, menüde görünmez`); }
+}
 
 for (const file of files) {
   const E = (m) => { errors++; console.log(`HATA  ${file}: ${m}`); };
