@@ -645,12 +645,9 @@
   }
 
   function renderMenu() {
-    const t = today();
-    const left = COURSES.finals ? Math.floor(Date.parse(COURSES.finals + 'T00:00:00Z') / 86400000) - t : null;
     app.innerHTML = `
       <header class="top">
         <h1>Kalıcı</h1>
-        <p class="muted small">Öğrendiğin kalsın.${left != null && left >= 0 ? ` Finallere ${left} gün.` : ''}</p>
       </header>
       <ul class="courses">${COURSES.courses.map((c) => {
         const keys = c.maps.map((m) => c.id + '/' + m);
