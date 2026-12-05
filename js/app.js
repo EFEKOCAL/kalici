@@ -669,8 +669,7 @@
         <h1>${esc(c.title)}</h1>
       </header>
       <p class="tip small"><b>Önerilen sıra:</b> Önce kaynaktan çalış ve kitabı kapatıp hatırladıklarını deftere yaz.
-        Sonra haritayı aç: site, yazdıklarını hatırlatarak ve aralıklı tekrarla kalıcı yapar.
-        Kaynağa hiç bakmadan da başlayabilirsin; her kavram kısa bir öğretimle açılır.</p>
+        Sonra haritayı aç: site, yazdıklarını hatırlatarak ve aralıklı tekrarla kalıcı yapar.</p>
       ${maps.length ? `<ul class="courses">${maps.map((m, i) => {
         const k = keys[i];
         const n = mapCounts(k);

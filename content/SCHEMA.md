@@ -75,6 +75,10 @@ Yeni harita yazınca buradaki `maps` dizisine eklenir; eklenmeyen harita menüde
 
 Temel kaynak ders PDF'idir. PDF bir kavramı yeterince anlatmıyorsa güvenilir kaynaklardan (Silberschatz 10. baskı, OSTEP, Tanenbaum) **lisans düzeyinde** ekleme yapılır; uzman ayrıntısına girilmez. Slaytta olmayan her bilgi `src: "book"` ile işaretlenir ki kullanıcı sınav kapsamını ayırt edebilsin.
 
+## Terim kuralı
+
+Teknik terimler İngilizce yazılır, Türkçesi parantez içinde verilir: `interrupt (kesme)`, `stack (yığın)`. Parantez, terimin başlıkta ve öğretim metninde ilk geçtiği yerde kullanılır; sonra terim yalnız İngilizce geçer, Türkçe ek kesme işaretiyle eklenir (`interrupt'ı`, `stack'e`). Boşluk doldurmada `ans` dizisinin ilk elemanı İngilizce terimdir, Türkçesi de kabul edilir.
+
 ## Ortak alanlar
 
 Her soruda: `id`, `level`, `type`, `q`, `why` (cevaptan sonraki açıklama). İsteğe bağlı: `hint` (ipucu), `src` (`"slide"` ya da slaytta olmayan bilgi için `"book"`).
