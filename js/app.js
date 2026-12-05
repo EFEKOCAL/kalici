@@ -5,7 +5,7 @@
  *   1. Bugün açılacak kavramlar merak sorularıyla gösterilir.
  *   2. Her yeni kavram: zorunlu ön tahmin → kısa öğretim → tanıma sorusu.
  *   3. Ardından karışık blok: yeni kavramların ipuçlu hatırlama soruları ve vakti gelmiş tekrarlar.
- *   4. Yanlış yapılan soru oturum sonunda bir kez daha gelir (doğru hatırlayana kadar çalış).
+ *   4. Yanlış yapılan soru oturum sonunda yeniden gelir; doğru cevaplanana kadar en fazla RETRY_MAX kez.
  * Her deneme store.log'a yazılır (ileride veritabanına taşınacak review_log).
  */
 (function (L) {
@@ -16,6 +16,7 @@
   const LV = ['pretest', 'recognize', 'cued', 'recall', 'apply', 'why', 'errorhunt', 'explain'];
   const LV_TR = { pretest: 'Ön tahmin', recognize: 'Tanıma', cued: 'Hatırlama', recall: 'Serbest hatırlama', apply: 'Uygulama', why: 'Neden?', errorhunt: 'Hata avı', explain: 'Anlat' };
   const CONF = [['high', 'Eminim'], ['mid', 'Sanırım'], ['low', 'Tahmin']];
+  const RETRY_MAX = 2;
   const SRS = L.SRS;
   const app = document.getElementById('app');
 
@@ -44,6 +45,22 @@
   function norm(s) {
     return String(s).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => TR[c]).replace(/i̇/g, 'i')
       .replace(/[.()'"!?;:\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /** Boşluk doldurma: tam eşleşme 'exact', küçük yazım farkı ya da ek farkı 'near', değilse null. */
+  function matchFill(ans, v) {
+    const u = norm(v);
+    if (ans.some((a) => norm(a) === u)) return 'exact';
+    const near = ans.some((a) => { const n = norm(a); const tol = n.length >= 10 ? 2 : n.length >= 6 ? 1 : 0; return tol && lev(n, u) <= tol; });
+    return near ? 'near' : null;
   }
   function shuffle(a) {
     a = a.slice();
@@ -82,6 +99,14 @@
   }
 
   /* ---------- oturum kurma ---------- */
+  /** Henüz açılmamış kavramların en küçük grup numarası (sıradaki grup). */
+  function nextGroup() {
+    const w = MAP.nodes.filter((n) => !st(n.id));
+    return w.length ? Math.min(...w.map((n) => n.unlock)) : null;
+  }
+  /** Haritada "sırada" sayılır mı: ön koşulları açık ve sıradaki grupta. */
+  function isNext(n) { return !st(n.id) && n.unlock === nextGroup() && n.prereq.every((q) => st(q)); }
+
   function buildSession(force) {
     const t = today();
     const introduced = MAP.nodes.filter((n) => st(n.id));
@@ -94,7 +119,7 @@
     const fresh = [];
     const waiting = MAP.nodes.filter((n) => !st(n.id));
     if (waiting.length && newLimit) {
-      const group = Math.min(...waiting.map((n) => n.unlock));
+      const group = nextGroup();
       for (const n of waiting) {
         if (fresh.length >= newLimit) break;
         if (n.unlock !== group) continue;
@@ -142,10 +167,12 @@
       if (ok) sess.correct++;
     }
     store.lastItem[node.id] = item.id;
-    if (!ok && !sess.retried[node.id]) {
-      sess.retried[node.id] = true;
+    // Doğru cevaplanana kadar yeniden sor (en fazla RETRY_MAX kez); mümkünse aynı basamaktan başka bir soru.
+    const key = step.orig || item.id;
+    if (!ok && (sess.retried[key] || 0) < RETRY_MAX) {
+      sess.retried[key] = (sess.retried[key] || 0) + 1;
       const again = sameLevel(node, item.level, item.id) || item;
-      sess.steps.push({ k: 'item', node, item: again, retry: true });
+      sess.steps.push({ k: 'item', node, item: again, retry: true, orig: key });
     }
     save();
   }
@@ -158,7 +185,7 @@
       const node = BY_ID[id];
       const before = st(id);
       const after = sess.fresh.includes(id) && !before
-        ? SRS.introduce(t, r.ok)
+        ? SRS.introduce(t, r.ok, r.conf)
         : SRS.review(before, t, r.ok, r.conf, LADDER[id].length - 1);
       store.nodes[id] = after;
       rows.push({ node, ok: r.ok, after });
@@ -183,9 +210,12 @@
     const W = 400, RH = 92, top = 34;
     const pos = {};
     rows.forEach((row, d) => {
+      // Ebeveynlerin ortalama konumuna göre sırala: oklar daha az kesişir.
+      if (d) row.sort((a, b) => mean(a) - mean(b));
       const gap = W / row.length;
       row.forEach((n, k) => { pos[n.id] = { x: gap * (k + 0.5), y: top + d * RH }; });
     });
+    function mean(n) { return n.prereq.reduce((s, p) => s + pos[p].x, 0) / n.prereq.length; }
     const H = top + (rows.length - 1) * RH + 46;
     const t = today();
     let edges = '';
@@ -199,7 +229,7 @@
       const p = pos[n.id];
       const s = st(n.id);
       let cls = SRS.label(s, t);
-      if (cls === 'new' && !n.prereq.every((q) => st(q))) cls = 'locked';
+      if (cls === 'new' && !isNext(n)) cls = 'locked';
       const R = SRS.currentR(s, t);
       const ring = R != null ? `<circle class="ring" cx="${p.x}" cy="${p.y}" r="20" pathLength="100" stroke-dasharray="${Math.round(R * 100)} 100" transform="rotate(-90 ${p.x} ${p.y})"/>` : '';
       dots += `<g class="dot ${cls}${selected === n.id ? ' sel' : ''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.title)}">
@@ -216,7 +246,9 @@
     const t = today();
     let state;
     if (!s) {
-      state = n.prereq.every((q) => st(q)) ? 'Sıradaki kavramlardan.' : 'Önce bağlı olduğu kavramlar açılmalı: ' + n.prereq.map((q) => BY_ID[q].short).join(', ') + '.';
+      const miss = n.prereq.filter((q) => !st(q));
+      if (miss.length) state = 'Önce bağlı olduğu kavramlar açılmalı: ' + miss.map((q) => BY_ID[q].short).join(', ') + '.';
+      else state = isNext(n) ? 'Sıradaki kavramlardan.' : 'Önceki grup açılınca sıra buna gelir.';
     } else {
       const R = SRS.currentR(s, t);
       state = `Hatırlama ihtimali yaklaşık %${Math.round(R * 100)} · sonraki tekrar ${daysText(s.due - t)} · basamak: ${LV_TR[LADDER[id][Math.min(s.stage, LADDER[id].length - 1)]]}`;
@@ -265,7 +297,7 @@
       <div id="sheet">${selected ? nodeSheet(selected) : '<p class="muted small center">Bir düğüme dokunursan ayrıntısını görürsün. Çember, hatırlama ihtimalini gösterir.</p>'}</div>
       <div class="cta">
         <p class="small">${todayLine}</p>
-        ${preview ? '<button class="btn primary big" data-start>Başla</button>' : (introduced.length ? '<button class="btn big" data-force>Yine de tekrar et</button>' : '')}
+        ${preview ? '<button class="btn primary big" data-start>Başla</button>' : (buildSession(true) ? '<button class="btn big" data-force>Yine de tekrar et</button>' : '')}
       </div>
       <footer class="dev small muted">
         ${store.offset ? `<span>Deneme: ${store.offset} gün ileri sarıldı.</span>` : ''}
@@ -362,10 +394,12 @@
     const it = step.item;
     const isPre = it.level === 'pretest';
     const opts = it.type === 'tf' ? ['Doğru', 'Yanlış'] : it.opts;
+    // Seçenek sırası her gösterimde karışır: cevabın yeri ezberlenmesin. data-k asıl sırayı tutar.
+    const order = it.type === 'tf' ? [0, 1] : shuffle(opts.map((_, k) => k));
     let choice = null;
     app.innerHTML = frame(`
       <p class="q">${it.q}</p>
-      <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>
+      <div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
       ${isPre ? '' : confRow()}
       <div data-fb></div>`, step);
     bindQuit();
@@ -415,12 +449,14 @@
       b.onclick = () => {
         const v = inp.value.trim();
         if (!v) { const e = app.querySelector('.err'); e.textContent = 'Önce cevabını yaz.'; e.hidden = false; inp.focus(); return; }
-        const ok = it.ans.some((a) => norm(a) === norm(v));
+        const m = matchFill(it.ans, v);
+        const ok = !!m;
         inp.disabled = true;
         inp.classList.add(ok ? 'right' : 'wrong');
         app.querySelector('.conf').remove();
         record(step, ok, b.dataset.conf);
-        feedback(step, ok, b.dataset.conf, null, ok ? '' : `Doğru cevap: <b>${esc(it.ans[0])}</b>`);
+        const extra = !ok ? `Doğru cevap: <b>${esc(it.ans[0])}</b>` : m === 'near' ? `Kabul edildi. Tam yazımı: <b>${esc(it.ans[0])}</b>` : '';
+        feedback(step, ok, b.dataset.conf, null, extra);
       };
     });
   }
@@ -566,8 +602,8 @@
         </div>
         <ul class="sum">${rows.map((r) => `<li>
           <span class="dot-s ${SRS.label(r.after, t)}"></span>
-          <span><b>${esc(r.node.title)}</b><br><span class="small muted">${r.ok ? 'Hatırladın' : 'Zorlandın'} · sonraki tekrar ${daysText(r.after.due - t)}</span></span></li>`).join('')}</ul>
-        <p class="small muted">Zorlandığın kavramlar yarın tekrar gelir. Hatırladıkların daha uzun aralıklarla gelir.</p>
+          <span><b>${esc(r.node.title)}</b><br><span class="small muted">${r.after.reps === 1 ? 'Yeni' : r.ok ? 'Hatırladın' : 'Zorlandın'}${r.after.reps === 1 && !r.ok ? ', zorlandın' : ''} · sonraki tekrar ${daysText(r.after.due - t)}</span></span></li>`).join('')}</ul>
+        <p class="small muted">Yeni ve zorlandığın kavramlar yarın tekrar gelir. Hatırladıkların her seferinde daha uzun aralıklarla gelir.</p>
         <button class="btn primary big" data-home>Haritaya dön</button>
       </article>`;
     app.querySelector('[data-home]').onclick = renderHome;

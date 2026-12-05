@@ -17,7 +17,7 @@
       "unlock": 1,
       "analogy": null,
       "visual": null,
-      "teach": "İşletim sistemi, bilgisayar donanımı ile kullanıcı arasında <b>aracı</b> olarak çalışan programdır. Üç amacı vardır: <b>kullanıcı programlarını çalıştırıp</b> problemlerin daha kolay çözülmesini sağlamak, bilgisayarın <b>kullanımını kolaylaştırmak</b> ve donanımı <b>verimli</b> kullanmak. Hangi amacın öne çıktığı cihaza göre değişir: kişisel bilgisayarda kullanım kolaylığı, paylaşılan sunucuda kaynakların verimli kullanımı, kaynakları kısıtlı el bilgisayarlarında kullanılabilirlik ve pil ömrü.",
+      "teach": "İşletim sistemi, bilgisayar donanımı ile kullanıcı arasında <b>aracı</b> olarak çalışan programdır. Üç amacı vardır: <b>kullanıcı programlarını çalıştırıp</b> problemlerin daha kolay çözülmesini sağlamak, bilgisayarın <b>kullanımını kolaylaştırmak</b> ve donanımı <b>verimli</b> kullanmak. Hangi amacın öne çıktığı cihaza göre değişir: kişisel bilgisayarda kullanım kolaylığı, paylaşılan sunucuda kaynakların verimli kullanımı, kaynakları kısıtlı el bilgisayarlarında kullanılabilirlik ve pil ömrü; arayüzü az ya da hiç olmayan gömülü sistemlerde ise kendi başına çalışabilmek.",
       "items": [
         {
           "id": "is-p",
@@ -523,7 +523,7 @@
         "id": "machine",
         "note": "CPU, aygıt denetleyicileri, ortak veri yolu ve bellekten oluşan temel şema. Kesme ve DMA görselleri de bunun üstüne kurulur."
       },
-      "teach": "Bir veya daha fazla CPU ve <b>aygıt denetleyicileri</b>, <b>ortak bir veri yolu (bus)</b> üzerinden paylaşılan belleğe erişir. CPU'lar ve aygıtlar <b>aynı anda</b> çalışır ve <b>bellek döngüleri (memory cycles)</b> için yarışır.<br>Her aygıt denetleyicisi belirli bir aygıt türünden sorumludur ve bir <b>yerel tamponu (local buffer)</b> vardır. G/Ç'de veri aygıttan denetleyicinin yerel tamponuna gelir. CPU veriyi yerel tampon ile ana bellek arasında taşır. Denetleyici işin bittiğini CPU'ya bir <b>kesme</b> ile bildirir.<br>Kitaptan ek bilgi: İşletim sisteminde her denetleyici için bir <b>aygıt sürücüsü (device driver)</b> vardır. Sürücü denetleyiciyi tanır ve işletim sisteminin geri kalanına tek tip bir arayüz sunar.",
+      "teach": "Bir veya daha fazla CPU ve <b>aygıt denetleyicileri</b>, <b>ortak bir veri yolu (bus)</b> üzerinden paylaşılan belleğe erişir. CPU'lar ve aygıtlar <b>aynı anda</b> çalışır ve <b>bellek döngüleri (memory cycles)</b> için yarışır.<br>Her aygıt denetleyicisi belirli bir aygıt türünden sorumludur ve bir <b>yerel tamponu (local buffer)</b> vardır. CPU veriyi yerel tampon ile ana bellek arasında taşır. Bir okumada sıra şöyledir: veri aygıttan denetleyicinin yerel tamponuna gelir → denetleyici işin bittiğini CPU'ya bir <b>kesme</b> ile bildirir → CPU veriyi tampondan ana belleğe taşır.<br>Kitaptan ek bilgi: İşletim sisteminde her denetleyici için bir <b>aygıt sürücüsü (device driver)</b> vardır. Sürücü denetleyiciyi tanır ve işletim sisteminin geri kalanına tek tip bir arayüz sunar.",
       "items": [
         {
           "id": "or-p",
@@ -1090,10 +1090,9 @@
           "q": "Sistem çağrılarının bir trap ile yapılmasının amacı nedir?",
           "keypoints": [
             "Program işletim sisteminin koduna doğrudan atlayamaz",
-            "Trap, kontrolü belirli ve güvenli bir giriş noktasından işletim sistemine verir",
-            "Bu konu çift modlu çalışmada devam eder"
+            "Trap, kontrolü belirli ve güvenli bir giriş noktasından işletim sistemine verir"
           ],
-          "why": "Çift modlu çalışma Harita 3'te."
+          "why": "Konu çift modlu çalışmada (Harita 3) devam eder."
         },
         {
           "id": "tr-h",

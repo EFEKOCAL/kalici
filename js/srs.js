@@ -46,9 +46,9 @@
       return SRS.retrievability(st.S, today - st.last);
     },
 
-    /** İlk tanıtımdan sonra durum. ok: oturumdaki ilk denemeler doğru mu. */
-    introduce(today, ok) {
-      const S = ok ? 1.0 : 0.5;
+    /** İlk tanıtımdan sonra durum. ok: oturumdaki ilk denemeler doğru mu. conf: en düşük güven. */
+    introduce(today, ok, conf) {
+      const S = ok ? (conf === 'low' ? 0.7 : 1.0) : 0.5;   // tahminle bilinen cevap tam sayılmaz
       return { intro: today, stage: ok ? 1 : 0, S, last: today, due: today + 1, reps: 1, lapses: ok ? 0 : 1 };
     },
 

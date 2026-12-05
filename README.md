@@ -8,7 +8,7 @@ Kısa oturumlarla ders çalıştıran, kanıta dayalı öğrenme yöntemleri üz
 - **Aralıklı tekrar:** Her kavramın kendi hafıza durumu vardır. Kavram, hatırlama ihtimali %85'e düştüğünde tekrar gelir (`js/srs.js`).
 - **Ön tahmin:** Her yeni kavram zorunlu bir tahminle açılır, öğretim tahminden sonra gelir.
 - **Karıştırma:** Yeni kavramlar ile tekrarlar karışık sırayla sorulur.
-- **Ardışık yeniden öğrenme:** Yanlış yapılan soru aynı oturumda bir kez daha gelir.
+- **Ardışık yeniden öğrenme:** Yanlış yapılan soru oturumun sonunda yeniden gelir, doğru cevaplanana kadar (en fazla iki kez). Sonraki oturumlarda kavram yeniden çalışılır.
 - **Güven puanı:** Cevap "Eminim / Sanırım / Tahmin" ile verilir. Emin olunan hatalar özel olarak vurgulanır, tahminle bilinen cevaplar hafızayı daha az güçlendirir.
 - **Ön düzenleyici harita:** Oturum, açılacak kavramları merak sorularıyla göstererek başlar.
 
