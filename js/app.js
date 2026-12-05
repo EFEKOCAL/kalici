@@ -1,5 +1,8 @@
 /*
- * app.js — Harita, oturum akışı ve soru ekranları.
+ * app.js — Ders menüsü, harita, oturum akışı ve soru ekranları.
+ *
+ * Adresler: #/ ders menüsü · #/<ders> haritalar · #/<ders>/<chNN>/<harita-N> harita.
+ * Dersler ve haritaları content/courses.json'da listelenir.
  *
  * Oturum (2–5 dakika):
  *   1. Bugün açılacak kavramlar merak sorularıyla gösterilir.
@@ -11,8 +14,9 @@
 (function (L) {
   'use strict';
 
-  const CONTENT = 'content/isletim-sistemleri/ch01/harita-1.json';
-  const KEY = 'ogrenme.v1';
+  const INDEX = 'content/courses.json';
+  const KEY = 'ogrenme.v2';
+  const OLD_KEY = 'ogrenme.v1';   // tek haritalı ilk sürüm: İS ch01/harita-1
   const LV = ['pretest', 'recognize', 'cued', 'recall', 'apply', 'why', 'errorhunt', 'explain'];
   const LV_TR = { pretest: 'Ön tahmin', recognize: 'Tanıma', cued: 'Hatırlama', recall: 'Serbest hatırlama', apply: 'Uygulama', why: 'Neden?', errorhunt: 'Hata avı', explain: 'Anlat' };
   const CONF = [['high', 'Eminim'], ['mid', 'Sanırım'], ['low', 'Tahmin']];
@@ -20,24 +24,37 @@
   const SRS = L.SRS;
   const app = document.getElementById('app');
 
+  let COURSES = null;    // courses.json
+  let COURSE = null;     // seçili ders
+  let MAPKEY = null;     // '<ders>/<chNN>/<harita-N>'
   let MAP = null;
-  const BY_ID = {};
-  const LADDER = {};
+  let BY_ID = {};
+  let LADDER = {};
+  const MAPS = {};       // yüklenen haritalar, MAPKEY → JSON
   let store = load();
   let sess = null;
   let selected = null;
 
   /* ---------- kayıt ---------- */
+  /* store: { maps: { MAPKEY: { nodes, lastItem } }, log: [], offset } */
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && s.nodes) return s;
+      if (s && s.maps) return s;
+      const old = JSON.parse(localStorage.getItem(OLD_KEY));
+      if (old && old.nodes) {
+        const k = 'isletim-sistemleri/ch01/harita-1';
+        return { maps: { [k]: { nodes: old.nodes, lastItem: old.lastItem || {} } },
+          log: (old.log || []).map((e) => Object.assign({ map: k }, e)), offset: old.offset || 0 };
+      }
     } catch (e) { /* gizli pencere */ }
-    return { nodes: {}, log: [], lastItem: {}, offset: 0 };
+    return { maps: {}, log: [], offset: 0 };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* yok say */ } }
   const today = () => SRS.today(store.offset);
-  const st = (id) => store.nodes[id];
+  const mapState = (k) => store.maps[k] || (store.maps[k] = { nodes: {}, lastItem: {} });
+  const cur = () => mapState(MAPKEY);
+  const st = (id) => cur().nodes[id];
 
   /* ---------- yardımcılar ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -95,7 +112,7 @@
     const lad = LADDER[node.id];
     const s = st(node.id);
     const level = lad[Math.min(s.stage || 0, lad.length - 1)];
-    return sameLevel(node, level, store.lastItem[node.id]) || pick(node, level);
+    return sameLevel(node, level, cur().lastItem[node.id]) || pick(node, level);
   }
 
   /* ---------- oturum kurma ---------- */
@@ -155,7 +172,7 @@
   /* ---------- sonuç kaydı ---------- */
   function record(step, ok, conf) {
     const { node, item } = step;
-    store.log.push({ t: Date.now(), day: today(), node: node.id, item: item.id, level: item.level, type: item.type,
+    store.log.push({ t: Date.now(), day: today(), map: MAPKEY, node: node.id, item: item.id, level: item.level, type: item.type,
       ok, conf: conf || null, ms: Date.now() - (step.shownAt || Date.now()), retry: !!step.retry });
     if (item.level === 'pretest') { save(); return; }
     if (!step.retry) {
@@ -166,7 +183,7 @@
       sess.graded++;
       if (ok) sess.correct++;
     }
-    store.lastItem[node.id] = item.id;
+    cur().lastItem[node.id] = item.id;
     // Doğru cevaplanana kadar yeniden sor (en fazla RETRY_MAX kez); mümkünse aynı basamaktan başka bir soru.
     const key = step.orig || item.id;
     if (!ok && (sess.retried[key] || 0) < RETRY_MAX) {
@@ -177,7 +194,8 @@
     save();
   }
 
-  function finishSession() {
+  /** Oturumu kaydeder; özet satırlarını döndürür. */
+  function commitSession() {
     const t = today();
     const rows = [];
     for (const id of Object.keys(sess.res)) {
@@ -187,10 +205,14 @@
       const after = sess.fresh.includes(id) && !before
         ? SRS.introduce(t, r.ok, r.conf)
         : SRS.review(before, t, r.ok, r.conf, LADDER[id].length - 1);
-      store.nodes[id] = after;
+      cur().nodes[id] = after;
       rows.push({ node, ok: r.ok, after });
     }
     save();
+    return rows;
+  }
+  function finishSession() {
+    const rows = commitSession();
     const s = sess;
     sess = null;
     renderSummary(s, rows);
@@ -281,7 +303,8 @@
     }
     app.innerHTML = `
       <header class="top">
-        <div class="muted small">İşletim Sistemleri · Bölüm ${MAP.chapter} · Harita ${MAP.map}</div>
+        <a class="back small" href="#/${COURSE.id}">← ${esc(COURSE.title)}</a>
+        <div class="muted small">Bölüm ${MAP.chapter} · Harita ${MAP.map} · kaynak: ${esc(MAP.source)}, slayt ${esc(MAP.slides)}</div>
         <h1>${esc(MAP.title)}</h1>
         <div class="stats small">
           <span><b>${introduced.length}</b>/${MAP.nodes.length} açık</span>
@@ -302,7 +325,7 @@
       <footer class="dev small muted">
         ${store.offset ? `<span>Deneme: ${store.offset} gün ileri sarıldı.</span>` : ''}
         <button class="link" data-ff>Zamanı 1 gün ileri al (deneme)</button>
-        <button class="link" data-reset>İlerlemeyi sıfırla</button>
+        <button class="link" data-reset>Bu haritayı sıfırla</button>
       </footer>`;
     app.querySelectorAll('.dot').forEach((g) => {
       const open = () => { selected = selected === g.dataset.id ? null : g.dataset.id; renderHome(); };
@@ -314,7 +337,11 @@
     const b2 = app.querySelector('[data-force]'); if (b2) b2.onclick = () => go(true);
     app.querySelector('[data-ff]').onclick = () => { store.offset = (store.offset || 0) + 1; save(); renderHome(); };
     app.querySelector('[data-reset]').onclick = () => {
-      if (confirm('Bütün ilerleme ve deneme kayıtları silinecek. Emin misin?')) { store = { nodes: {}, log: [], lastItem: {}, offset: 0 }; save(); selected = null; renderHome(); }
+      if (confirm('Bu haritanın ilerlemesi ve deneme kayıtları silinecek. Emin misin?')) {
+        delete store.maps[MAPKEY];
+        store.log = store.log.filter((e) => e.map !== MAPKEY);
+        save(); selected = null; renderHome();
+      }
     };
   }
 
@@ -609,18 +636,97 @@
     app.querySelector('[data-home]').onclick = renderHome;
   }
 
-  /* ---------- açılış ---------- */
-  fetch(CONTENT).then((r) => {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then((m) => {
-    MAP = m;
+  /* ---------- ekranlar: ders menüsü ve ders sayfası ---------- */
+  /** Bir haritanın durumu: açık kavram sayısı ve bugün vakti gelen tekrar sayısı (JSON'suz). */
+  function mapCounts(k) {
+    const ns = Object.values((store.maps[k] || {}).nodes || {});
+    const t = today();
+    return { open: ns.length, due: ns.filter((s) => s.due <= t).length };
+  }
+
+  function renderMenu() {
+    const t = today();
+    const left = COURSES.finals ? Math.floor(Date.parse(COURSES.finals + 'T00:00:00Z') / 86400000) - t : null;
+    app.innerHTML = `
+      <header class="top">
+        <h1>Dersler</h1>
+        ${left != null && left >= 0 ? `<p class="muted small">Finallere ${left} gün.</p>` : ''}
+      </header>
+      <ul class="courses">${COURSES.courses.map((c) => {
+        const keys = c.maps.map((m) => c.id + '/' + m);
+        const due = keys.reduce((s, k) => s + mapCounts(k).due, 0);
+        const open = keys.reduce((s, k) => s + mapCounts(k).open, 0);
+        const info = !c.maps.length ? 'İçerik hazırlanıyor'
+          : `${c.maps.length} harita · ${open} kavram açık${due ? ` · <b>${due} tekrar bekliyor</b>` : ''}`;
+        return `<li><a class="course${c.maps.length ? '' : ' empty'}" href="#/${c.id}">
+          <span class="c-t">${esc(c.title)}</span><span class="small muted">${info}</span></a></li>`;
+      }).join('')}</ul>`;
+  }
+
+  async function renderCourse(c) {
+    const keys = c.maps.map((m) => c.id + '/' + m);
+    const maps = await Promise.all(keys.map(loadMap));
+    app.innerHTML = `
+      <header class="top">
+        <a class="back small" href="#/">← Dersler</a>
+        <h1>${esc(c.title)}</h1>
+      </header>
+      <p class="tip small"><b>Önerilen sıra:</b> Önce kaynaktan çalış ve kitabı kapatıp hatırladıklarını deftere yaz.
+        Sonra haritayı aç: site, yazdıklarını hatırlatarak ve aralıklı tekrarla kalıcı yapar.
+        Kaynağa hiç bakmadan da başlayabilirsin; her kavram kısa bir öğretimle açılır.</p>
+      ${maps.length ? `<ul class="courses">${maps.map((m, i) => {
+        const k = keys[i];
+        const n = mapCounts(k);
+        return `<li><a class="course" href="#/${k}">
+          <span class="small muted">Bölüm ${m.chapter} · Harita ${m.map} · ${esc(m.source)}, slayt ${esc(m.slides)}</span>
+          <span class="c-t">${esc(m.title)}</span>
+          <span class="small muted">${n.open}/${m.nodes.length} kavram açık${n.due ? ` · <b>${n.due} tekrar bekliyor</b>` : ''}</span></a></li>`;
+      }).join('')}</ul>` : '<p class="muted">Bu dersin içeriği hazırlanıyor.</p>'}`;
+  }
+
+  /* ---------- yükleme ve yönlendirme ---------- */
+  async function loadMap(k) {
+    if (!MAPS[k]) {
+      const r = await fetch('content/' + k + '.json');
+      if (!r.ok) throw new Error(r.status);
+      MAPS[k] = await r.json();
+    }
+    return MAPS[k];
+  }
+
+  function openMap(k, m) {
+    if (MAPKEY !== k) selected = null;
+    MAPKEY = k; MAP = m; BY_ID = {}; LADDER = {};
     m.nodes.forEach((n) => {
       BY_ID[n.id] = n;
       LADDER[n.id] = LV.filter((lv) => lv !== 'pretest' && n.items.some((it) => it.level === lv));
     });
     renderHome();
-  }).catch(() => {
-    app.innerHTML = '<article class="card"><h2>İçerik yüklenemedi</h2><p>Sayfayı bir yerel sunucu üzerinden aç (ör. <code>python -m http.server</code>). Dosyaya çift tıklayınca tarayıcı içerik dosyasını okumaz.</p></article>';
-  });
+  }
+
+  function fail() {
+    app.innerHTML = '<article class="card"><h2>İçerik yüklenemedi</h2><p>Sayfayı bir yerel sunucu üzerinden aç (ör. <code>python -m http.server</code>). Dosyaya çift tıklayınca tarayıcı içerik dosyasını okumaz.</p><p><a href="#/">Derslere dön</a></p></article>';
+  }
+
+  async function route() {
+    if (sess) { commitSession(); sess = null; }   // oturumdan geri tuşuyla çıkıldıysa cevaplananlar kaydedilir
+    window.scrollTo(0, 0);
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    try {
+      if (!COURSES) {
+        const r = await fetch(INDEX);
+        if (!r.ok) throw new Error(r.status);
+        COURSES = await r.json();
+      }
+      COURSE = COURSES.courses.find((c) => c.id === parts[0]) || null;
+      document.title = COURSE ? 'Öğrenme · ' + COURSE.title : 'Öğrenme';
+      if (!COURSE) return renderMenu();
+      const mk = parts.length > 1 ? parts.join('/') : null;
+      if (!mk || !COURSE.maps.includes(parts.slice(1).join('/'))) return renderCourse(COURSE);
+      openMap(mk, await loadMap(mk));
+    } catch (e) { fail(); }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
 })(window.L = window.L || {});

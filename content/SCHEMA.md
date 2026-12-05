@@ -2,6 +2,20 @@
 
 Motor derse bağımsızdır; her ders `content/<ders>/` altında, her harita ayrı bir JSON dosyasıdır.
 
+## Ders listesi (`content/courses.json`)
+
+```jsonc
+{
+  "finals": "2027-01-04",            // menüde geri sayım
+  "courses": [
+    { "id": "isletim-sistemleri", "title": "İşletim Sistemleri", "code": "BLM3003",
+      "maps": ["ch01/harita-1"] }     // content/<id>/<harita>.json, sırayla
+  ]
+}
+```
+
+Yeni harita yazınca buradaki `maps` dizisine eklenir; eklenmeyen harita menüde görünmez.
+
 ## Harita dosyası
 
 ```jsonc

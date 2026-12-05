@@ -1,6 +1,6 @@
 # Öğrenme uygulaması
 
-Kısa oturumlarla ders çalıştıran, kanıta dayalı öğrenme yöntemleri üzerine kurulu bir uygulama. Derse bağımsız bir motor ve her ders için elle hazırlanan içerikten oluşur. İlk ders: İşletim Sistemleri (BLM3003), Bölüm 1, Harita 1.
+Kısa oturumlarla ders çalıştıran, kanıta dayalı öğrenme yöntemleri üzerine kurulu bir uygulama. Derse bağımsız bir motor ve her ders için elle hazırlanan içerikten oluşur. Açılışta ders seçilir, dersten haritaya geçilir. İlk içerik: İşletim Sistemleri (BLM3003), Bölüm 1, Harita 1.
 
 ## Yöntemler
 
@@ -22,15 +22,23 @@ python -m http.server 5190
 
 Ardından tarayıcıda `http://localhost:5190` adresini aç.
 
+Yeni içerik eklendikten sonra denetle:
+
+```
+node tools/check.mjs
+```
+
 ## Yapı
 
 ```
 index.html, style.css
 js/srs.js        aralıklı tekrar (sadeleştirilmiş FSRS)
-js/app.js        harita, oturum akışı, soru ekranları
+js/app.js        ders menüsü, harita, oturum akışı, soru ekranları
 js/visuals.js    etkileşimli görseller
+content/courses.json              dersler ve haritaları (menü buradan kurulur)
 content/SCHEMA.md                 içerik biçimi
 content/<ders>/chNN/harita-N.json  ders içeriği
+tools/check.mjs                   içerik denetleyicisi
 ```
 
-İlerleme şimdilik tarayıcıda (`localStorage`) tutulur. Her deneme ileride veritabanına taşınacak bir kayıt olarak (`log`) saklanır.
+İlerleme şimdilik tarayıcıda (`localStorage`, harita başına) tutulur. Her deneme ileride veritabanına taşınacak bir kayıt olarak (`log`) saklanır.

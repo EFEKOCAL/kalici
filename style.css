@@ -149,3 +149,13 @@ textarea.inp { resize: vertical; }
 .vx-dots { font-size: 13px; }
 .vx-dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--line); margin-right: 4px; }
 .vx-dots i.on { background: var(--ink); }
+
+/* Ders menüsü ve ders sayfası */
+.back { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 4px; }
+.back:hover { color: var(--ink); }
+.courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.course { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+.course:hover { border-color: var(--accent-mid); }
+.course.empty { opacity: .6; }
+.c-t { font-weight: 600; font-size: 17px; }
+.tip { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
