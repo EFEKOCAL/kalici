@@ -1,4 +1,4 @@
-# Öğrenme uygulaması
+# Kalıcı
 
 Kısa oturumlarla ders çalıştıran, kanıta dayalı öğrenme yöntemleri üzerine kurulu bir uygulama. Derse bağımsız bir motor ve her ders için elle hazırlanan içerikten oluşur. Açılışta ders seçilir, dersten haritaya geçilir. İlk içerik: İşletim Sistemleri (BLM3003), Bölüm 1, Harita 1.
 

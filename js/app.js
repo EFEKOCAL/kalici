@@ -649,8 +649,8 @@
     const left = COURSES.finals ? Math.floor(Date.parse(COURSES.finals + 'T00:00:00Z') / 86400000) - t : null;
     app.innerHTML = `
       <header class="top">
-        <h1>Dersler</h1>
-        ${left != null && left >= 0 ? `<p class="muted small">Finallere ${left} gün.</p>` : ''}
+        <h1>Kalıcı</h1>
+        <p class="muted small">Öğrendiğin kalsın.${left != null && left >= 0 ? ` Finallere ${left} gün.` : ''}</p>
       </header>
       <ul class="courses">${COURSES.courses.map((c) => {
         const keys = c.maps.map((m) => c.id + '/' + m);
@@ -719,7 +719,7 @@
         COURSES = await r.json();
       }
       COURSE = COURSES.courses.find((c) => c.id === parts[0]) || null;
-      document.title = COURSE ? 'Öğrenme · ' + COURSE.title : 'Öğrenme';
+      document.title = COURSE ? 'Kalıcı · ' + COURSE.title : 'Kalıcı';
       if (!COURSE) return renderMenu();
       const mk = parts.length > 1 ? parts.join('/') : null;
       if (!mk || !COURSE.maps.includes(parts.slice(1).join('/'))) return renderCourse(COURSE);
