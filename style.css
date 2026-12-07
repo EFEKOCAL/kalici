@@ -159,3 +159,34 @@ textarea.inp { resize: vertical; }
 .course.empty { opacity: .6; }
 .c-t { font-weight: 600; font-size: 17px; }
 .tip { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
+
+/* Geniş ekranlar: daha geniş ve okunaklı yerleşim */
+@media (min-width: 900px) {
+  body { font-size: 18px; }
+  main { max-width: 820px; padding-top: 40px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 23px; }
+  h3 { font-size: 20px; }
+  .small { font-size: 15.5px; }
+  .bar { margin-bottom: 24px; gap: 16px; }
+  .x { font-size: 22px; }
+  .prog { height: 10px; border-radius: 5px; }
+  .card { padding: 32px 36px; border-radius: 16px; }
+  .ctx { margin-bottom: 16px; }
+  .chip { font-size: 14px; padding: 3px 11px; border-radius: 12px; }
+  .q { font-size: 23px; line-height: 1.45; margin-bottom: 22px; }
+  .opts { gap: 12px; }
+  .opt { padding: 17px 20px; border-radius: 12px; font-size: 18px; }
+  .inp { padding: 15px 18px; border-radius: 12px; }
+  .btn { font-size: 16.5px; padding: 11px 18px; }
+  .btn.big { padding: 16px; font-size: 18px; margin-top: 20px; }
+  .chipbtn { font-size: 16px; padding: 7px 14px; }
+  .cls-row { padding: 14px 16px; }
+  .fb { margin-top: 22px; padding: 20px 22px; border-radius: 12px; }
+  .visual { padding: 16px; }
+  .vx-cap p { font-size: 17px; }
+  .sheet { padding: 20px 24px; }
+  .course { padding: 18px 22px; }
+  .c-t { font-size: 20px; }
+  .map { max-width: 620px; margin-left: auto; margin-right: auto; }
+}
