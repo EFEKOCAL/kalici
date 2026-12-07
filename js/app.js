@@ -84,6 +84,8 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
+  /** Öğretim metni: <br> ile ayrılan parçaları paragraf yapar (içerik değişmez). */
+  const paras = (html) => html.split(/<br\s*\/?>/i).map((x) => x.trim()).filter(Boolean).map((x) => `<p>${x}</p>`).join('');
   function daysText(d) {
     if (d <= 0) return 'bugün';
     if (d === 1) return 'yarın';
@@ -279,7 +281,7 @@
       <h3>${esc(n.title)}</h3>
       <p class="curio">${esc(n.curiosity)}</p>
       <p class="muted small">${state}</p>
-      ${s ? `<details><summary>Notu aç</summary><div class="teach">${n.teach}</div></details>` : ''}
+      ${s ? `<details><summary>Notu aç</summary><div class="teach">${paras(n.teach)}</div></details>` : ''}
     </section>`;
   }
 
@@ -302,6 +304,7 @@
       todayLine = next != null ? `Bugünlük tamam. Sıradaki tekrar ${daysText(next - t)}.` : 'Harita tamamlandı.';
     }
     app.innerHTML = `
+      <div class="home"><div class="home-main">
       <header class="top">
         <a class="back small" href="#/${COURSE.id}">← ${esc(COURSE.title)}</a>
         <div class="muted small">Bölüm ${MAP.chapter} · Harita ${MAP.map} · kaynak: ${esc(MAP.source)}, slayt ${esc(MAP.slides)}</div>
@@ -317,6 +320,7 @@
         <span><i class="lg locked"></i>Kilitli</span><span><i class="lg new"></i>Sırada</span>
         <span><i class="lg learning"></i>Öğreniliyor</span><span><i class="lg strong"></i>Sağlam</span><span><i class="lg fading"></i>Soluyor</span>
       </div>
+      </div><div class="home-side">
       <div id="sheet">${selected ? nodeSheet(selected) : '<p class="muted small center">Bir düğüme dokunursan ayrıntısını görürsün. Çember, hatırlama ihtimalini gösterir.</p>'}</div>
       <div class="cta">
         <p class="small">${todayLine}</p>
@@ -326,7 +330,8 @@
         ${store.offset ? `<span>Deneme: ${store.offset} gün ileri sarıldı.</span>` : ''}
         <button class="link" data-ff>Zamanı 1 gün ileri al (deneme)</button>
         <button class="link" data-reset>Bu haritayı sıfırla</button>
-      </footer>`;
+      </footer>
+      </div></div>`;
     app.querySelectorAll('.dot').forEach((g) => {
       const open = () => { selected = selected === g.dataset.id ? null : g.dataset.id; renderHome(); };
       g.addEventListener('click', open);
@@ -346,15 +351,15 @@
   }
 
   /* ---------- ekranlar: oturum ---------- */
-  function frame(inner, step) {
+  function frame(inner, step, mod) {
     const pct = Math.round((sess.i / sess.steps.length) * 100);
     const chip = step && step.item ? `<span class="chip lv-${step.item.level}">${LV_TR[step.item.level]}</span>` : '';
-    return `<div class="bar"><button class="x" data-quit aria-label="Oturumu bitir">✕</button>
+    return `<div class="sess${mod ? ' ' + mod : ''}"><div class="bar"><button class="x" data-quit aria-label="Oturumu bitir">✕</button>
       <div class="prog"><i style="width:${pct}%"></i></div></div>
       <article class="card">
         ${step && step.node ? `<div class="ctx small"><span class="muted">${esc(step.node.short)}</span>${chip}${step.retry ? '<span class="chip again">Tekrar</span>' : ''}</div>` : ''}
         ${inner}
-      </article>`;
+      </article></div>`;
   }
 
   function bindQuit() {
@@ -392,11 +397,11 @@
     const vis = n.visual && L.visuals[n.visual.id];
     app.innerHTML = frame(`
       <h2>${esc(n.title)}</h2>
-      <div class="teach">${n.teach}</div>
+      <div class="teach">${paras(n.teach)}</div>
       ${n.analogy ? `<p class="analogy"><span class="muted">Benzetme: </span>${esc(n.analogy)}</p>` : ''}
       ${vis ? '<div class="visual" data-vis></div>' : ''}
       <p class="muted small">Kaynak: slayt ${esc(n.slides)}</p>
-      <button class="btn primary big" data-next>Anladım</button>`, step);
+      <button class="btn primary big" data-next>Anladım</button>`, step, vis ? 'wide' : '');
     if (vis) vis(app.querySelector('[data-vis]'), { analogy: true });
     bindQuit();
     app.querySelector('[data-next]').onclick = next;
@@ -424,9 +429,10 @@
     // Seçenek sırası her gösterimde karışır: cevabın yeri ezberlenmesin. data-k asıl sırayı tutar.
     const order = it.type === 'tf' ? [0, 1] : shuffle(opts.map((_, k) => k));
     let choice = null;
+    const grid2 = it.type === 'tf' || opts.every((o) => o.replace(/<[^>]*>/g, '').length <= 45);
     app.innerHTML = frame(`
       <p class="q">${it.q}</p>
-      <div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
+      <div class="opts${grid2 ? ' grid2' : ''}" data-choice>${order.map((k) => `<button class="opt" data-k="${k}">${opts[k]}</button>`).join('')}</div>
       ${isPre ? '' : confRow()}
       <div data-fb></div>`, step);
     bindQuit();
@@ -613,7 +619,7 @@
     const b = app.querySelector('[data-next]');
     b.onclick = next;
     b.focus({ preventScroll: true });
-    b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   }
 
   /* Oturum özeti */
@@ -621,7 +627,7 @@
     const t = today();
     const mins = Math.max(1, Math.round((Date.now() - s.started) / 60000));
     app.innerHTML = `
-      <article class="card">
+      <div class="sess"><article class="card">
         <h2>Oturum bitti</h2>
         <div class="stats">
           <span><b>${s.correct}</b>/${s.graded} ilk denemede doğru</span>
@@ -632,7 +638,7 @@
           <span><b>${esc(r.node.title)}</b><br><span class="small muted">${r.after.reps === 1 ? 'Yeni' : r.ok ? 'Hatırladın' : 'Zorlandın'}${r.after.reps === 1 && !r.ok ? ', zorlandın' : ''} · sonraki tekrar ${daysText(r.after.due - t)}</span></span></li>`).join('')}</ul>
         <p class="small muted">Yeni ve zorlandığın kavramlar yarın tekrar gelir. Hatırladıkların her seferinde daha uzun aralıklarla gelir.</p>
         <button class="btn primary big" data-home>Haritaya dön</button>
-      </article>`;
+      </article></div>`;
     app.querySelector('[data-home]').onclick = renderHome;
   }
 
@@ -646,6 +652,7 @@
 
   function renderMenu() {
     app.innerHTML = `
+      <div class="narrow">
       <header class="top">
         <h1>Kalıcı</h1>
       </header>
@@ -657,13 +664,14 @@
           : `${c.maps.length} harita · ${open} kavram açık${due ? ` · <b>${due} tekrar bekliyor</b>` : ''}`;
         return `<li><a class="course${c.maps.length ? '' : ' empty'}" href="#/${c.id}">
           <span class="c-t">${esc(c.title)}</span><span class="small muted">${info}</span></a></li>`;
-      }).join('')}</ul>`;
+      }).join('')}</ul></div>`;
   }
 
   async function renderCourse(c) {
     const keys = c.maps.map((m) => c.id + '/' + m);
     const maps = await Promise.all(keys.map(loadMap));
     app.innerHTML = `
+      <div class="narrow">
       <header class="top">
         <a class="back small" href="#/">← Dersler</a>
         <h1>${esc(c.title)}</h1>
@@ -677,7 +685,7 @@
           <span class="small muted">Bölüm ${m.chapter} · Harita ${m.map} · ${esc(m.source)}, slayt ${esc(m.slides)}</span>
           <span class="c-t">${esc(m.title)}</span>
           <span class="small muted">${n.open}/${m.nodes.length} kavram açık${n.due ? ` · <b>${n.due} tekrar bekliyor</b>` : ''}</span></a></li>`;
-      }).join('')}</ul>` : '<p class="muted">Bu dersin içeriği hazırlanıyor.</p>'}`;
+      }).join('')}</ul>` : '<p class="muted">Bu dersin içeriği hazırlanıyor.</p>'}</div>`;
   }
 
   /* ---------- yükleme ve yönlendirme ---------- */
@@ -722,6 +730,20 @@
       openMap(mk, await loadMap(mk));
     } catch (e) { fail(); }
   }
+
+  /* Klavye: 1–4 seçeneği seçer, Enter görünen [data-next] düğmesine basar (tek dinleyici). */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    if (e.key >= '1' && e.key <= '4') {
+      const b = app.querySelectorAll('[data-choice] .opt')[+e.key - 1];
+      if (b && !b.disabled) b.click();
+    } else if (e.key === 'Enter' && !/^(BUTTON|A|SUMMARY)$/.test(tag)) {
+      const b = app.querySelector('[data-next]');
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  });
 
   window.addEventListener('hashchange', route);
   route();

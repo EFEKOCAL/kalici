@@ -123,6 +123,7 @@ textarea.inp { resize: vertical; }
 .hyper { font-weight: 500; color: var(--no); }
 .why { margin-bottom: 4px; }
 .teach { margin-bottom: 12px; }
+.teach p { margin: 0; }
 .analogy { padding: 10px 12px; border-left: 3px solid var(--accent-mid); background: var(--accent-soft); }
 .intro { padding-left: 20px; }
 .intro li { margin-bottom: 10px; }
@@ -160,33 +161,49 @@ textarea.inp { resize: vertical; }
 .c-t { font-weight: 600; font-size: 17px; }
 .tip { background: var(--accent-soft); border-radius: var(--radius); padding: 10px 14px; }
 
-/* Geniş ekranlar: daha geniş ve okunaklı yerleşim */
-@media (min-width: 900px) {
-  body { font-size: 18px; }
-  main { max-width: 820px; padding-top: 40px; }
-  h1 { font-size: 28px; }
-  h2 { font-size: 23px; }
-  h3 { font-size: 20px; }
-  .small { font-size: 15.5px; }
-  .bar { margin-bottom: 24px; gap: 16px; }
+/* Geniş ekranlar */
+@media (min-width: 1000px) {
+  body { font-size: 19px; line-height: 1.65; }
+  main { max-width: 1240px; padding: 32px 32px 56px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 25px; }
+  h3 { font-size: 21px; }
+  .small { font-size: 16px; }
+  .teach, .teach p, .fb p, .fb div, .intro, .analogy, .tip, .sess .muted:not(.small) { max-width: 68ch; }
+  .teach p { margin: 0 0 .7em; }
+  .bar { margin: 0 0 24px; gap: 16px; }
   .x { font-size: 22px; }
   .prog { height: 10px; border-radius: 5px; }
-  .card { padding: 32px 36px; border-radius: 16px; }
+  .sess { max-width: 900px; margin: 6vh auto 0; }
+  .sess.wide { max-width: 1240px; }
+  .card { padding: 40px 48px; border-radius: 16px; }
   .ctx { margin-bottom: 16px; }
   .chip { font-size: 14px; padding: 3px 11px; border-radius: 12px; }
-  .q { font-size: 23px; line-height: 1.45; margin-bottom: 22px; }
+  .q { font-size: 24px; line-height: 1.45; margin-bottom: 24px; max-width: 68ch; }
   .opts { gap: 12px; }
-  .opt { padding: 17px 20px; border-radius: 12px; font-size: 18px; }
-  .inp { padding: 15px 18px; border-radius: 12px; }
-  .btn { font-size: 16.5px; padding: 11px 18px; }
-  .btn.big { padding: 16px; font-size: 18px; margin-top: 20px; }
+  .opts.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .opt { padding: 18px 22px; border-radius: 12px; font-size: 19px; }
+  .inp { padding: 16px 20px; border-radius: 12px; }
+  .btn { font-size: 17px; padding: 12px 20px; }
+  .btn.big { padding: 17px; font-size: 19px; margin-top: 22px; }
   .chipbtn { font-size: 16px; padding: 7px 14px; }
   .cls-row { padding: 14px 16px; }
-  .fb { margin-top: 22px; padding: 20px 22px; border-radius: 12px; }
+  .fb { margin-top: 24px; padding: 22px 26px; border-radius: 12px; }
   .visual { padding: 16px; }
   .vx-cap p { font-size: 17px; }
   .sheet { padding: 20px 24px; }
   .course { padding: 18px 22px; }
   .c-t { font-size: 20px; }
-  .map { max-width: 620px; margin-left: auto; margin-right: auto; }
+  .narrow { max-width: 900px; margin: 0 auto; }
+  .narrow .courses { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .narrow .tip { max-width: none; margin-bottom: 20px; }
+  .home { display: grid; grid-template-columns: minmax(0, 640px) 380px; gap: 56px; justify-content: center; align-items: start; max-width: 1120px; margin: 0 auto; }
+  .home-side { position: sticky; top: 24px; }
+  .sess.wide .card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; grid-template-rows: repeat(7, auto) 1fr; align-content: start; }
+  .sess.wide .card > * { grid-column: 1; min-width: 0; }
+  .sess.wide .card > .visual { grid-column: 2; grid-row: 1 / 9; align-self: start; position: sticky; top: 24px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
