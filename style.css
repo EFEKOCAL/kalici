@@ -146,6 +146,11 @@ textarea.inp { resize: vertical; }
 .vx-line { stroke: var(--muted); stroke-width: 1.2; }
 .vx-sig { fill: none; stroke: #d85a30; stroke-width: 2.5; stroke-dasharray: 5 3; opacity: 0; transition: opacity .3s; }
 .vx-sig.on { opacity: 1; }
+.vx-h { opacity: 0; transition: opacity .25s; }
+.vx-h.show { opacity: 1; }
+.vx-n { font-size: 26px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.vx-pb { fill: none; stroke: var(--muted); stroke-width: 1; }
+.vx-pf { fill: var(--accent-mid); transition: width .3s; }
 .vx-cap p { margin: 6px 0; font-size: 15px; }
 .vx-dots { font-size: 13px; }
 .vx-dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--line); margin-right: 4px; }
